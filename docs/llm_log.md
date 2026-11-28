@@ -14,4 +14,6 @@ scientific interpretation is written by the student.
 | 2026-11-28 | Create the GitHub repository and save plan/pipeline | Wrote `.gitignore`, `requirements.txt`, `README.md`, `docs/` | Approved |
 | 2026-11-28 | Q1: data download, shared code, Q1 experiments | Wrote `scripts/get_data.py`, `src/config.py`, `src/data.py`, `src/preprocess.py`, `src/report_utils.py`, `src/q1.py`, `notebooks/q1.ipynb`, TikZ protocol diagram; replaced a confounded duplicate-leakage arm with a same-rows design after checking results | Chose code layout, encoder, diagram format; reviews results and writes the interpretation |
 
+| 2026-11-28 | Draft the report skeleton and the Q1 sections | Wrote `report/main.tex`, `references.bib`, sections 1-2 (incl. interpretation text, under the changed LLM rule); added checks to `src/q1.py` for every number in the text | Reviews and corrects the text |
+
 All numeric results in the report come from running the code in this repository.

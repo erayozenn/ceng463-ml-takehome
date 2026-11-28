@@ -111,5 +111,36 @@
   "runtime_s": 1039.4,
   "seed": 463,
   "runtime_s_parts_d": 107.7,
-  "runtime_s_parts_p": 26.6
+  "runtime_s_parts_p": 26.6,
+  "audit_sttl_top_values": {
+    "normal": {
+      "31": 0.705,
+      "254": 0.201
+    },
+    "attack": {
+      "254": 0.867,
+      "62": 0.13
+    }
+  },
+  "audit_is_sm_ips_ports_share_1": 0.015752162928236977,
+  "q1d_arm_c_selected_all_rows": [
+    "cat__state_INT",
+    "num__ct_dst_sport_ltm",
+    "num__ct_dst_src_ltm",
+    "num__ct_src_dport_ltm",
+    "num__ct_srv_dst",
+    "num__ct_srv_src",
+    "num__ct_state_ttl",
+    "num__dload",
+    "num__dmean",
+    "num__sttl"
+  ],
+  "q1d_arm_c_fold_overlap_of_10": [
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "runtime_s_parts_acd": 93.1
 }

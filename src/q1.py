@@ -73,6 +73,10 @@ def part_a(d):
                            "VALIDATION": d["val"], "TEST": d["test"]})
     save_table(classes, "q1_class_distribution", "Class counts and shares per stage (exact partition sizes).", float_format="%.2f")
     summary["sizes"] = {k: len(d[k]) for k in ["train_file", "test_file", "pool", "sub", "train", "val", "test"]}
+    sttl_top = {("attack" if k else "normal"): tf.loc[tf["label"] == k, "sttl"].value_counts(normalize=True).head(2).round(3).to_dict()
+                for k in (0, 1)}
+    summary["audit_sttl_top_values"] = {k: {int(a): float(b) for a, b in v.items()} for k, v in sttl_top.items()}
+    summary["audit_is_sm_ips_ports_share_1"] = float(tf["is_sm_ips_ports"].mean())
     summary["audit"] = {"auc_id": auc_id, "auc_sttl": auc_sttl, "dup_rows": int(dup_rows),
                         "conflict_rows": conflict_rows, "test_overlap_removed": int(overlap)}
     print("[a] sizes:", summary["sizes"])
@@ -219,6 +223,17 @@ def part_d(d):
     pv = cross_val_predict(valid, X, y, cv=gcv, groups=g)
     X_leak = SelectKBest(f_classif, k=10).fit_transform(pp.scaled(cat, num).fit_transform(X), y)
     pl = cross_val_predict(lr(), X_leak, y, cv=gcv, groups=g)
+    # why arm C shows no effect: compare the all-rows selection with the selection made inside each fold
+    sel_pre = pp.scaled(cat, num).fit(X)
+    names = sel_pre.get_feature_names_out()
+    all_sel = set(names[SelectKBest(f_classif, k=10).fit(sel_pre.transform(X), y).get_support()])
+    overlaps = []
+    for a, _ in gcv.split(X, y, g):
+        fp = pp.scaled(cat, num).fit(X.iloc[a])
+        fs = set(fp.get_feature_names_out()[SelectKBest(f_classif, k=10).fit(fp.transform(X.iloc[a]), y.iloc[a]).get_support()])
+        overlaps.append(len(fs & all_sel))
+    summary["q1d_arm_c_selected_all_rows"] = sorted(all_sel)
+    summary["q1d_arm_c_fold_overlap_of_10"] = overlaps
     res.append(("C", "scaler + SelectKBest(k=10) fitted on all rows", "LR", f1_score(y, pv, average="macro"),
                 f1_score(y, pl, average="macro")))
 
