@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from config import FIGURES, ROOT, TABLES  # noqa: E402
 
-# categorical slots 1-3 of the validated default palette (dataviz skill; CVD check passed 2026-11-28)
-PALETTE = ["#257de0", "#f47230", "#00b894"]
+# categorical slots 1-4 of the validated default palette (dataviz skill; CVD check passed 2026-11-28)
+PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 TEXT, TEXT2 = "#191919", "#666666"
 
 plt.rcParams.update({

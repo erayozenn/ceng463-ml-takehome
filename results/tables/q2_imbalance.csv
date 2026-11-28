@@ -1,0 +1,5 @@
+arm,accuracy,macro_f1,macro_precision,macro_recall
+"LR, class_weight=None",0.7667,0.4637,0.4864,0.4578
+"LR, class_weight=balanced",0.7037,0.4729,0.4722,0.6343
+"kNN, original TRAIN",0.7841,0.5108,0.5377,0.5315
+"kNN, TRAIN oversampled",0.7664,0.489,0.497,0.4902

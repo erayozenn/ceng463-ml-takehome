@@ -1,0 +1,17 @@
+model,target_attack_recall,threshold,attack_recall,false_alarm_rate
+LR,0.9,0.8615,0.9002,0.0845
+LR,0.95,0.7919,0.9501,0.1272
+LR,0.99,0.6797,0.9907,0.177
+LR,default 0.5,0.5,0.9993,0.1935
+GaussianNB,0.9,1.0,0.9002,0.1793
+GaussianNB,0.95,0.9999,0.9501,0.2336
+GaussianNB,0.99,0.9953,0.9902,0.2821
+GaussianNB,default 0.5,0.5,0.9979,0.307
+CategoricalNB,0.9,1.0,0.9005,0.1444
+CategoricalNB,0.95,1.0,0.9501,0.1755
+CategoricalNB,0.99,0.9999,0.9905,0.2014
+CategoricalNB,default 0.5,0.5,0.9955,0.2048
+kNN,0.9,0.6006,0.9002,0.0678
+kNN,0.95,0.396,0.9503,0.1136
+kNN,0.99,0.1704,0.9902,0.1675
+kNN,default 0.5,0.5,0.9298,0.091

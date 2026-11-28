@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Controlled class-imbalance interventions on VALIDATION (everything else fixed).}
+\label{tab:q2_imbalance}
+\begin{tabular}{lrrrr}
+\toprule
+ & accuracy & macro\_f1 & macro\_precision & macro\_recall \\
+arm &  &  &  &  \\
+\midrule
+LR, class\_weight=None & 0.767 & 0.464 & 0.486 & 0.458 \\
+LR, class\_weight=balanced & 0.704 & 0.473 & 0.472 & 0.634 \\
+kNN, original TRAIN & 0.784 & 0.511 & 0.538 & 0.531 \\
+kNN, TRAIN oversampled & 0.766 & 0.489 & 0.497 & 0.490 \\
+\bottomrule
+\end{tabular}
+\end{table}

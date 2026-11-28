@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{VALIDATION metrics of the tuned candidates (fit on TRAIN). Binary scores use 1 - P(Normal) for attack vs. normal.}
+\label{tab:q2_metrics}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & accuracy & balanced\_accuracy & macro\_f1 & weighted\_f1 & roc\_auc\_ovo\_macro & roc\_auc\_ovr\_weighted & binary\_roc\_auc & binary\_pr\_auc \\
+model &  &  &  &  &  &  &  &  \\
+\midrule
+Dummy & 0.482 & 0.100 & 0.065 & 0.313 & 0.500 & 0.500 & 0.500 & 0.518 \\
+LR & 0.704 & 0.634 & 0.473 & 0.742 & 0.923 & 0.957 & 0.976 & 0.975 \\
+GaussianNB & 0.564 & 0.459 & 0.317 & 0.595 & 0.819 & 0.867 & 0.920 & 0.890 \\
+CategoricalNB & 0.735 & 0.504 & 0.451 & 0.749 & 0.882 & 0.939 & 0.952 & 0.939 \\
+kNN & 0.784 & 0.532 & 0.511 & 0.787 & 0.829 & 0.945 & 0.974 & 0.967 \\
+\bottomrule
+\end{tabular}
+\end{table}

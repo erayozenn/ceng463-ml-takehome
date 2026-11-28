@@ -1,0 +1,6 @@
+category,n,median_sbytes,median_dur,share_service_dash,share_sttl_254,median_nn_pred_share,share_of_errors
+"identical features, other label",509,200.0,0.0,0.972,0.972,0.2,0.292
+"small attack flow, wrong attack type",368,830.0,0.673,0.405,0.764,0.6,0.211
+missed attack (attack -> Normal),333,786.0,0.717,0.793,0.901,0.6,0.191
+false alarm (Normal -> attack),329,774.0,0.685,0.872,0.936,0.6,0.189
+other attack-type confusion,206,1593.0,0.723,0.617,0.85,0.6,0.118

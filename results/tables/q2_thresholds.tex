@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Attack-vs-normal operating points on VALIDATION: threshold needed for a target attack recall and the resulting false-alarm rate.}
+\label{tab:q2_thresholds}
+\begin{tabular}{llrrr}
+\toprule
+ &  & threshold & attack\_recall & false\_alarm\_rate \\
+model & target\_attack\_recall &  &  &  \\
+\midrule
+\multirow[t]{4}{*}{LR} & 0.900000 & 0.862 & 0.900 & 0.085 \\
+ & 0.950000 & 0.792 & 0.950 & 0.127 \\
+ & 0.990000 & 0.680 & 0.991 & 0.177 \\
+ & default 0.5 & 0.500 & 0.999 & 0.194 \\
+\cline{1-5}
+\multirow[t]{4}{*}{GaussianNB} & 0.900000 & 1.000 & 0.900 & 0.179 \\
+ & 0.950000 & 1.000 & 0.950 & 0.234 \\
+ & 0.990000 & 0.995 & 0.990 & 0.282 \\
+ & default 0.5 & 0.500 & 0.998 & 0.307 \\
+\cline{1-5}
+\multirow[t]{4}{*}{CategoricalNB} & 0.900000 & 1.000 & 0.900 & 0.144 \\
+ & 0.950000 & 1.000 & 0.950 & 0.175 \\
+ & 0.990000 & 1.000 & 0.991 & 0.201 \\
+ & default 0.5 & 0.500 & 0.996 & 0.205 \\
+\cline{1-5}
+\multirow[t]{4}{*}{kNN} & 0.900000 & 0.601 & 0.900 & 0.068 \\
+ & 0.950000 & 0.396 & 0.950 & 0.114 \\
+ & 0.990000 & 0.170 & 0.990 & 0.168 \\
+ & default 0.5 & 0.500 & 0.930 & 0.091 \\
+\cline{1-5}
+\bottomrule
+\end{tabular}
+\end{table}

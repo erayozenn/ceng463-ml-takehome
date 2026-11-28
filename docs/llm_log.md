@@ -18,4 +18,6 @@ scientific interpretation is written by the student.
 
 | 2026-11-28 | Independent review of Q1 against the exam PDF; simplify report language | A spec-only reviewer agent graded Q1 and listed gaps (identical column, label leak, single-run leakage arms, hard-coded audit text); each claim was re-checked with code, then fixed: audit computed in code, is_ftp_login dropped, arms repeated over 5 CV seeds, label arm added; report rewritten in plainer language | Requested the review; reviews the changes |
 
+| 2026-11-29 | Q2: short research per step, then classifiers, tuning, metrics, imbalance, error analysis | Web search (multiclass ROC-AUC, NB variants, oversampling with k-NN, LR solver); wrote `src/q2.py`, `notebooks/q2.ipynb`, report sections 3-6 (Q2 parts); widened grids whose optimum was on the edge; measured the cause of the oversampling drop (repeated neighbours) and the TTL pattern in false alarms; re-checked every number in the text against the outputs | Reviews and corrects the text |
+
 All numeric results in the report come from running the code in this repository.

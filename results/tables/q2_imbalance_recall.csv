@@ -1,0 +1,11 @@
+,"LR, class_weight=None","LR, class_weight=balanced","kNN, original TRAIN","kNN, TRAIN oversampled"
+Normal,0.886,0.808,0.912,0.866
+Exploits,0.823,0.535,0.808,0.743
+Fuzzers,0.676,0.757,0.639,0.765
+Reconnaissance,0.637,0.564,0.661,0.702
+Generic,0.834,0.834,0.831,0.854
+DoS,0.053,0.168,0.112,0.221
+Analysis,0.218,0.664,0.555,0.16
+Backdoor,0.122,0.417,0.383,0.078
+Shellcode,0.329,0.817,0.415,0.402
+Worms,0.0,0.778,0.0,0.111

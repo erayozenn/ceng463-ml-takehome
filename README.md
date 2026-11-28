@@ -37,7 +37,8 @@ python scripts/get_data.py          # data
 python src/audit_unsw.py            # UNSW-NB15 pre-audit -> results/audit/
 python src/audit_nvd.py             # NVD pre-audit -> results/audit/, data/nvd_flat.csv
 python src/q1.py                    # Q1 (~17 min) -> results/tables/q1*, results/figures/q1*, results/splits/
-jupyter nbconvert --to notebook --execute --inplace notebooks/q1.ipynb   # displays the Q1 outputs
+python src/q2.py                    # Q2 (~6 min) -> results/tables/q2*, results/figures/q2*, results/q2_best.json
+jupyter nbconvert --to notebook --execute --inplace notebooks/q1.ipynb notebooks/q2.ipynb   # display outputs
 ```
 The fixed TRAIN / VALIDATION / TEST partition is built by `src/data.py` (seed 463); the row ids of each split are
 saved in `results/splits/` so the partition can be checked independently.

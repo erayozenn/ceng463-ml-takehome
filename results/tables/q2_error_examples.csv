@@ -1,0 +1,13 @@
+val_id,true,pred,category,proto,service,state,dur,sbytes,dbytes,spkts,sttl,dttl,ct_srv_src,nn_dist,share of 5 NN with pred label
+82096,Normal,Fuzzers,false alarm (Normal -> attack),tcp,-,FIN,1.071,986,838,12,254,252,2,0.477,0.8
+41411,Normal,Fuzzers,false alarm (Normal -> attack),udp,-,INT,0.0,2110,0,2,254,0,7,0.776,0.8
+101941,Fuzzers,Normal,missed attack (attack -> Normal),tcp,-,FIN,0.751,28612,642,34,254,252,6,0.685,0.6
+150425,Fuzzers,Normal,missed attack (attack -> Normal),tcp,-,FIN,0.704,588,268,10,254,252,8,0.57,0.6
+139314,DoS,Exploits,"small attack flow, wrong attack type",tcp,http,FIN,0.186,802,1284,10,62,252,1,0.338,1.0
+115987,DoS,Exploits,"small attack flow, wrong attack type",tcp,http,FIN,0.711,808,7526,10,62,252,1,1.093,1.0
+118155,Reconnaissance,Exploits,"small attack flow, wrong attack type",tcp,http,FIN,0.232,880,268,10,254,252,1,0.087,1.0
+94761,Reconnaissance,Exploits,"small attack flow, wrong attack type",tcp,http,FIN,0.212,854,268,10,254,252,1,0.169,0.8
+102753,Exploits,Analysis,"identical features, other label",unas,-,INT,0.0,200,0,2,254,0,5,0.206,0.2
+51206,Exploits,Analysis,"identical features, other label",larp,-,INT,0.0,200,0,2,254,0,6,0.2,0.2
+104905,Exploits,Reconnaissance,"small attack flow, wrong attack type",tcp,http,FIN,1.863,968,354,10,254,252,1,0.899,0.4
+113270,Exploits,Reconnaissance,"small attack flow, wrong attack type",tcp,-,FIN,1.537,694,646,12,254,252,5,1.168,1.0

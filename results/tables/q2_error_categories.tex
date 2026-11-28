@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Error categories of kNN on VALIDATION (1,745 misclassified flows).}
+\label{tab:q2_error_categories}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & n & median\_sbytes & median\_dur & share\_service\_dash & share\_sttl\_254 & median\_nn\_pred\_share & share\_of\_errors \\
+category &  &  &  &  &  &  &  \\
+\midrule
+identical features, other label & 509 & 200.000 & 0.000 & 0.972 & 0.972 & 0.200 & 0.292 \\
+small attack flow, wrong attack type & 368 & 830.000 & 0.673 & 0.405 & 0.764 & 0.600 & 0.211 \\
+missed attack (attack -> Normal) & 333 & 786.000 & 0.717 & 0.793 & 0.901 & 0.600 & 0.191 \\
+false alarm (Normal -> attack) & 329 & 774.000 & 0.685 & 0.872 & 0.936 & 0.600 & 0.189 \\
+other attack-type confusion & 206 & 1593.000 & 0.723 & 0.617 & 0.850 & 0.600 & 0.118 \\
+\bottomrule
+\end{tabular}
+\end{table}
