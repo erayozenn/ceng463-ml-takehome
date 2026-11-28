@@ -1,0 +1,13 @@
+,mean_rel_dev,mean_rel_dev,mean_rel_dev,p95_rel_dev,p95_rel_dev,p95_rel_dev,max_abs_dev_pp,max_abs_dev_pp,max_abs_dev_pp,min_val_count,min_val_count,min_val_count
+method,Random,Stratified,Stratified + group,Random,Stratified,Stratified + group,Random,Stratified,Stratified + group,Random,Stratified,Stratified + group
+class,,,,,,,,,,,,
+Normal,0.8,0.0,0.01,1.98,0.0,0.01,1.54,0.0,0.01,3768,3892,3892
+Exploits,1.63,0.04,0.03,3.87,0.04,0.04,1.07,0.01,0.01,1421,1489,1488
+Fuzzers,1.83,0.04,0.04,4.08,0.04,0.05,1.0,0.01,0.01,1138,1211,1211
+Reconnaissance,2.86,0.0,0.01,6.75,0.0,0.01,0.68,0.0,0.0,509,564,564
+Generic,3.96,0.13,0.15,10.73,0.13,0.19,0.53,0.0,0.01,271,314,313
+DoS,4.36,0.14,0.16,11.01,0.14,0.22,0.5,0.0,0.01,248,286,285
+Analysis,6.17,0.34,0.41,15.61,0.34,0.5,0.37,0.0,0.01,99,119,119
+Backdoor,7.47,0.0,0.01,17.39,0.0,0.01,0.45,0.0,0.0,83,115,115
+Shellcode,8.12,0.0,0.01,19.51,0.0,0.01,0.3,0.0,0.0,58,82,82
+Worms,22.65,4.26,5.34,57.45,4.26,6.38,0.12,0.0,0.01,4,9,9

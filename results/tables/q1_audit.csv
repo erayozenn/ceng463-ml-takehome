@@ -1,0 +1,13 @@
+Check,Finding,Consequence
+Domain / target,"Network flows, UNSW Canberra Cyber Range (2015); target attack_cat, 10 classes","Multiclass, imbalanced"
+Raw size,"175,341 (training file) + 82,332 (test file); file names swapped",Files assigned by row count
+Features,"3 categorical (proto 133, service 13, state 9 levels), 39 numeric",Encoding + scaling needed
+Missing values,0 NaN cells; service = '-' in 53.7% of rows,'-' kept as its own category
+Exact duplicates,"67,601 rows (38.6%); Generic 40,000 -> 4,181 after dedup",Dedup before splitting
+Conflicting labels,"8,472 deduplicated rows share a feature vector with another class",Group-aware splits; irreducible error
+Train/test overlap,"2,030 deduplicated test rows have a feature vector seen in training",Removed from TEST
+Unseen categories,"state ACC, CLO occur only in the test file",handle_unknown='infrequent_if_exist'
+Anomalous values,"no negatives; max skew 167 (trans_depth); sbytes median 430, max 12,965,233",log1p before scaling (non-tree models)
+Near-constant,is_sm_ips_ports,Kept; little information
+Problematic predictor: id,"row number, file sorted by class; AUC 0.950 for attack vs normal",Dropped (order leak)
+Problematic predictor: sttl,AUC 0.881 alone (testbed TTL artefact),Kept; discussed as shortcut

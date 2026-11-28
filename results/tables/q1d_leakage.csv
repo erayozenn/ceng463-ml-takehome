@@ -1,0 +1,6 @@
+Arm,Invalid procedure,Model,Macro-F1 VALID,Macro-F1 INVALID,Inflation
+A,copies straddle CV folds (same rows and priors),k-NN,0.5129424608914698,0.5246850532937464,0.011742592402276597
+B,id (target-derived via file order) as feature,RF,0.5661796726273525,0.6032294879547317,0.037049815327379276
+C,scaler + SelectKBest(k=10) fitted on all rows,LR,0.3163559344988428,0.31611196979730594,-0.00024396470153686955
+C-control,"same leak, 1,000 noise-only features, n=500 (mean of 10)",LR,0.0944220139254415,0.14968304374515334,0.05526102981971184
+C-control,"same leak, 1,000 noise-only features, n=2000 (mean of 10)",LR,0.07521971463473685,0.07407736347107971,-0.0011423511636571432

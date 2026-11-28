@@ -12,5 +12,6 @@ scientific interpretation is written by the student.
 | 2026-11-28 | Research best practice for each pipeline step; draw the pipeline | Web search (dedup, NB variants, permutation importance, robustness noise, temporal CV); timing benchmark | Reviewed |
 | 2026-11-28 | Cross-check plan against the exam PDF with independent reviewers | Two reviewer agents (spec + plan only); verification scripts for each proposed fix | Requested empirical verification; approved fixes |
 | 2026-11-28 | Create the GitHub repository and save plan/pipeline | Wrote `.gitignore`, `requirements.txt`, `README.md`, `docs/` | Approved |
+| 2026-11-28 | Q1: data download, shared code, Q1 experiments | Wrote `scripts/get_data.py`, `src/config.py`, `src/data.py`, `src/preprocess.py`, `src/report_utils.py`, `src/q1.py`, `notebooks/q1.ipynb`, TikZ protocol diagram; replaced a confounded duplicate-leakage arm with a same-rows design after checking results | Chose code layout, encoder, diagram format; reviews results and writes the interpretation |
 
 All numeric results in the report come from running the code in this repository.

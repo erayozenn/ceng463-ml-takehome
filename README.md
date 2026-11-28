@@ -25,18 +25,29 @@ Raw data is not committed. Sources:
 - NVD CVE JSON 2.0 yearly feeds: `https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-<year>.json.gz`, 2021–2025
   (snapshot downloaded 2026-11-26).
 
-A download script with SHA-256 verification will be added as `scripts/get_data.py`.
+```bash
+python scripts/get_data.py   # downloads into data/raw/, verifies SHA-256 against data/checksums.txt
+```
+UNSW-NB15 files are pinned to Hugging Face revisions and must match exactly. NVD feeds are regenerated daily by NIST,
+so a checksum mismatch there is only a warning (the snapshot used for the report is dated in `data/checksums.txt`).
 
 ## Reproduce (so far)
 ```bash
-python src/audit_unsw.py    # UNSW-NB15 pre-audit -> results/audit/
-python src/audit_nvd.py     # NVD pre-audit -> results/audit/, data/nvd_flat.csv
+python scripts/get_data.py          # data
+python src/audit_unsw.py            # UNSW-NB15 pre-audit -> results/audit/
+python src/audit_nvd.py             # NVD pre-audit -> results/audit/, data/nvd_flat.csv
+python src/q1.py                    # Q1 (~17 min) -> results/tables/q1*, results/figures/q1*, results/splits/
+jupyter nbconvert --to notebook --execute --inplace notebooks/q1.ipynb   # displays the Q1 outputs
 ```
+The fixed TRAIN / VALIDATION / TEST partition is built by `src/data.py` (seed 463); the row ids of each split are
+saved in `results/splits/` so the partition can be checked independently.
 
 ## Layout
 ```
 docs/      plan, pipeline, LLM log
-src/       shared code and audit scripts
+src/       shared code (config, data, preprocess, report_utils), audit and question scripts
+scripts/   data download
+notebooks/ one thin notebook per question (displays saved outputs)
 results/   tables, figures, audit outputs, frozen config
 report/    LaTeX report
 ```

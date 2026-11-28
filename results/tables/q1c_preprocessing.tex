@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Leakage-safe preprocessing per model family (all fitted on TRAIN only, inside the Pipeline).}
+\label{tab:q1c_preprocessing}
+\begin{tabular}{lllrl}
+\toprule
+ & Categorical & Numeric & Encoded columns & Why \\
+Model family &  &  &  &  \\
+\midrule
+LR, k-NN, GaussianNB & one-hot (min\_frequency=20, unseen -> infrequent) & median impute, log1p, standardise & 68 & distances / penalties / Gaussian likelihoods depend on scale and skew \\
+DT, RF, AdaBoost, GB & one-hot (min\_frequency=20, unseen -> infrequent) & median impute only & 68 & threshold splits are invariant to monotone rescaling; GB/AdaBoost reject NaN \\
+CategoricalNB & ordinal codes, unseen -> reserved code 0 & 10 quantile bins fitted on TRAIN & 42 & models per-category frequencies; needs non-negative integer codes \\
+\bottomrule
+\end{tabular}
+\end{table}

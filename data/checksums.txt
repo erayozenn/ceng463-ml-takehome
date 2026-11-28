@@ -1,0 +1,10 @@
+# SHA-256 of the raw files used in this study (downloaded 2026-11-26).
+# UNSW-NB15 files are pinned to Hugging Face revisions and must match exactly.
+# NVD feeds are regenerated daily by NIST: a fresh download will differ; the 2026-11-26 snapshot is the one analysed.
+830a2db1d40923b3fc2bed9bd1d7cf6c0f3d1cbbe6c206cae9cb88ea757950a2  unsw/UNSW-NB15.zip
+c55f19cceebb6360dc50f44f8a5f246ccefbcf8a6c604ac1ad46e643869cafce  unsw/NUSW-NB15_features.csv
+ba92e3b1001d2804f16d44e32796ade4349521e9594bc25cfe8c6c86500d1364  nvd/nvdcve-2.0-2021.json.gz
+f86631c3cf55dc74a34595712d46339f79dfb9f6f94ca11c0e171ada86f3dc3a  nvd/nvdcve-2.0-2022.json.gz
+1e5fa108d2c4dab23e38cf9a36ea5d2ad043bc71846eb9362c22ecd1d898c2f2  nvd/nvdcve-2.0-2023.json.gz
+7ea7f83fa6efaa4d545afe2a424d76de83c17b741ad54247d86561321770b17a  nvd/nvdcve-2.0-2024.json.gz
+dd2495f252775ab25b9cf9468870ca9492857996193e1ea25da7447891c7837e  nvd/nvdcve-2.0-2025.json.gz

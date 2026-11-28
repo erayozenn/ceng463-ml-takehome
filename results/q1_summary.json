@@ -1,0 +1,115 @@
+{
+  "sizes": {
+    "train_file": 175341,
+    "test_file": 82332,
+    "pool": 107740,
+    "sub": 40404,
+    "train": 32323,
+    "val": 8081,
+    "test": 53915
+  },
+  "audit": {
+    "auc_id": 0.9502375605557662,
+    "auc_sttl": 0.8814373502191198,
+    "dup_rows": 67601,
+    "conflict_rows": 8472,
+    "test_overlap_removed": 2030
+  },
+  "q1b": {
+    "seeds": 200,
+    "pool_worms": 47,
+    "worms_val_count_range": {
+      "Random": [
+        4,
+        19
+      ],
+      "Stratified": [
+        9,
+        9
+      ],
+      "Stratified + group": [
+        9,
+        10
+      ]
+    },
+    "worms_val_le3_share": {
+      "Random": 0.0,
+      "Stratified": 0.0,
+      "Stratified + group": 0.0
+    },
+    "seconds": 967.3
+  },
+  "q1c": {
+    "infrequent_state_levels": [
+      "ECO",
+      "URN"
+    ],
+    "infrequent_proto_levels": 101,
+    "unseen_rows_routed_to_infrequent": "5/5",
+    "catnb_features_with_merged_bins": 33
+  },
+  "q1d": {
+    "arms": [
+      {
+        "Arm": "A",
+        "Invalid procedure": "copies straddle CV folds (same rows and priors)",
+        "Model": "k-NN",
+        "Macro-F1 VALID": 0.5129,
+        "Macro-F1 INVALID": 0.5247,
+        "Inflation": 0.0117
+      },
+      {
+        "Arm": "B",
+        "Invalid procedure": "id (target-derived via file order) as feature",
+        "Model": "RF",
+        "Macro-F1 VALID": 0.5662,
+        "Macro-F1 INVALID": 0.6032,
+        "Inflation": 0.037
+      },
+      {
+        "Arm": "C",
+        "Invalid procedure": "scaler + SelectKBest(k=10) fitted on all rows",
+        "Model": "LR",
+        "Macro-F1 VALID": 0.3164,
+        "Macro-F1 INVALID": 0.3161,
+        "Inflation": -0.0002
+      },
+      {
+        "Arm": "C-control",
+        "Invalid procedure": "same leak, 1,000 noise-only features, n=500 (mean of 10)",
+        "Model": "LR",
+        "Macro-F1 VALID": 0.0944,
+        "Macro-F1 INVALID": 0.1497,
+        "Inflation": 0.0553
+      },
+      {
+        "Arm": "C-control",
+        "Invalid procedure": "same leak, 1,000 noise-only features, n=2000 (mean of 10)",
+        "Model": "LR",
+        "Macro-F1 VALID": 0.0752,
+        "Macro-F1 INVALID": 0.0741,
+        "Inflation": -0.0011
+      }
+    ],
+    "copies_share_in_expanded_train": 0.3886093667246727,
+    "expanded_train_rows": 52868,
+    "noise_control": {
+      "500": {
+        "valid_mean": 0.0944220139254415,
+        "invalid_mean": 0.14968304374515334,
+        "inflation_mean": 0.05526102981971186,
+        "inflation_std": 0.028188524122533712
+      },
+      "2000": {
+        "valid_mean": 0.07521971463473685,
+        "invalid_mean": 0.07407736347107971,
+        "inflation_mean": -0.0011423511636571293,
+        "inflation_std": 0.0011317347343630436
+      }
+    }
+  },
+  "runtime_s": 1039.4,
+  "seed": 463,
+  "runtime_s_parts_d": 107.7,
+  "runtime_s_parts_p": 26.6
+}
