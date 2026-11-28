@@ -1,0 +1,9 @@
+# Tested with Python 3.14.10 on Windows 11 (2026-11-28)
+numpy==2.3.4
+pandas==3.0.6
+scikit-learn==1.8.0
+scipy==1.16.2
+matplotlib==3.10.7
+joblib==1.5.3
+PyYAML==6.0.3
+ipykernel==7.2.0

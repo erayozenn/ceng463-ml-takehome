@@ -1,0 +1,16 @@
+# LLM usage log (for the report's "LLM Usage Disclosure" section)
+
+Tool: Claude Code (Anthropic), model Claude Opus 5.5, used in a terminal session.
+Exam rule: LLMs only for coding, debugging and environment setup; no fabricated results; the report's
+scientific interpretation is written by the student.
+
+| Date | What was asked (prompt summary) | What the tool did | Student's role |
+|---|---|---|---|
+| 2026-11-26 | Read the exam PDF, list and plan the tasks | Extracted requirements, proposed a timeline | Reviewed, chose priorities |
+| 2026-11-26 | Find cybersecurity datasets that satisfy the exam constraints | Web search; compared UNSW-NB15, NSL-KDD, CIC-IDS2017, PhiUSIIL, NVD/CVSS | Chose UNSW-NB15 + NVD/CVSS |
+| 2026-11-26 | Run a pre-audit of both datasets | Wrote `src/audit_unsw.py`, `src/audit_nvd.py` (download, counts, duplicates, shortcuts) | Reviewed outputs |
+| 2026-11-28 | Research best practice for each pipeline step; draw the pipeline | Web search (dedup, NB variants, permutation importance, robustness noise, temporal CV); timing benchmark | Reviewed |
+| 2026-11-28 | Cross-check plan against the exam PDF with independent reviewers | Two reviewer agents (spec + plan only); verification scripts for each proposed fix | Requested empirical verification; approved fixes |
+| 2026-11-28 | Create the GitHub repository and save plan/pipeline | Wrote `.gitignore`, `requirements.txt`, `README.md`, `docs/` | Approved |
+
+All numeric results in the report come from running the code in this repository.

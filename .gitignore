@@ -1,0 +1,31 @@
+# Raw and derived data are downloaded/rebuilt by scripts (see README) — never committed
+data/raw/
+data/*.csv
+data/*.parquet
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# LaTeX build artefacts (sources and the final PDF are committed)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Exam handout (not ours to redistribute)
+CENG463_Fall_2026_27_TakeHome.pdf
