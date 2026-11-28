@@ -66,6 +66,18 @@ def part_a(d):
     decile_major = tf.groupby(pd.qcut(tf["id"], 10, labels=False))[T].agg(lambda q: q.value_counts(normalize=True).iloc[0])
     first_normal = int(sum(1 for i in range(10) if tf[pd.qcut(tf["id"], 10, labels=False) == i][T].eq("Normal").all()))
     binary = [c for c in num if tf[c].nunique() <= 2]
+    # anomalous values: extreme tails and the inconsistent 'rate' feature
+    q999 = tf[num].quantile(0.999)
+    n_tail = int((tf[num] > q999).any(axis=1).sum())
+    rate_cap = tf["rate"] >= tf["rate"].max() - 1
+    dur0 = tf["dur"] == 0
+    anomalies = {"rows_above_p999_any_feature": n_tail, "rate_max": float(tf["rate"].max()),
+                 "rate_cap_rows": int(rate_cap.sum()), "rate_cap_max_dur": float(tf.loc[rate_cap, "dur"].max()),
+                 "rate_cap_attack_share": float((tf.loc[rate_cap, "label"] == 1).mean()),
+                 "dur0_rows": int(dur0.sum()), "dur0_max_rate": float(tf.loc[dur0, "rate"].max()),
+                 "dur0_normal_share": float((tf.loc[dur0, T] == "Normal").mean())}
+    # the 12 pairs above include the identical pair; report it separately
+    n_corr_other = n_corr - len(same)
     rows = [
         ("Domain / target", "Network flows, UNSW Canberra Cyber Range (2015); target attack_cat, 10 classes", "Multiclass, imbalanced"),
         ("Raw size", f"{len(tf):,} (training file) + {len(te_f):,} (test file); {swapped}", "Files assigned by row count"),
@@ -75,9 +87,10 @@ def part_a(d):
         ("Conflicting labels", f"{conflict_rows:,} deduplicated training rows and {test_conflicts:,} test rows share a feature vector with another class", "Group-aware splits; irreducible error"),
         ("Train/test overlap", f"{overlap:,} deduplicated test rows have a feature vector seen in training", "Removed from TEST"),
         ("Unseen categories", f"only in the test file: {unseen_txt}", "handle_unknown='infrequent_if_exist'"),
-        ("Anomalous values", f"{n_neg} negative values; max skew {skew.max():.0f} ({skew.idxmax()}); sbytes median {tf.sbytes.median():.0f}, max {tf.sbytes.max():,}", "log1p before scaling (non-tree models)"),
+        ("Anomalous values", f"{n_neg} negative values; max skew {skew.max():.0f} ({skew.idxmax()}); sbytes median {tf.sbytes.median():.0f}, max {tf.sbytes.max():,}; {n_tail:,} rows ({n_tail / len(tf):.1%}) above the 99.9th percentile of at least one feature", "log1p before scaling (non-tree models); rows kept"),
+        ("Inconsistent rate", f"rate capped at {anomalies['rate_max']:,.0f} for {anomalies['rate_cap_rows']:,} two-packet flows with dur <= 1e-6 ({anomalies['rate_cap_attack_share']:.0%} attacks); {anomalies['dur0_rows']:,} flows with dur = 0 have rate ~0 ({anomalies['dur0_normal_share']:.0%} Normal)", "Kept; class-linked measurement artefact (discussed)"),
         ("Identical columns", ", ".join(f"{a} = {b}" for a, b in same) + f" on every row; {same[0][0]} takes values {sorted(tf[same[0][0]].unique().tolist())} despite its name" if same else "none", f"{same[0][0]} dropped from model inputs" if same else "-"),
-        ("Highly correlated", f"{n_corr} numeric pairs with |r| > 0.95 (e.g. sbytes/sloss, dbytes/dloss, swin/dwin)", "Kept; regularised LR; GaussianNB double-counts (discussed)"),
+        ("Highly correlated", f"{n_corr_other} further numeric pairs with |r| > 0.95 besides the identical pair (e.g. sbytes/sloss, dbytes/dloss, swin/dwin)", "Kept; regularised LR; GaussianNB double-counts (discussed)"),
         ("Binary flags", ", ".join(f"{c} ({tf[c].mean():.1%} ones)" for c in binary), "Kept"),
         ("Target copy: label", "binary attack/normal version of attack_cat", "Dropped (target leak)"),
         ("Problematic predictor: id", f"row number; file ordered in class blocks (first {first_normal} deciles all Normal, last 3 mostly Generic); AUC {auc_id:.3f} for attack vs normal", "Dropped (ordering leak)"),
@@ -97,6 +110,7 @@ def part_a(d):
                         "conflict_rows": conflict_rows, "test_conflict_rows": test_conflicts,
                         "test_overlap_removed": int(overlap), "nan_cells": n_nan, "negative_values": n_neg,
                         "unseen_test_categories": unseen, "identical_columns": same, "pairs_abs_r_gt_095": n_corr,
+                        "pairs_abs_r_gt_095_excluding_identical": n_corr_other, "anomalies": anomalies,
                         "id_decile_majority_share": decile_major.round(3).tolist()}
     print("[a] sizes:", summary["sizes"])
 

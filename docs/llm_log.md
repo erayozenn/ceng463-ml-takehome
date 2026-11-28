@@ -20,4 +20,6 @@ scientific interpretation is written by the student.
 
 | 2026-11-29 | Q2: short research per step, then classifiers, tuning, metrics, imbalance, error analysis | Web search (multiclass ROC-AUC, NB variants, oversampling with k-NN, LR solver); wrote `src/q2.py`, `notebooks/q2.ipynb`, report sections 3-6 (Q2 parts); widened grids whose optimum was on the edge; measured the cause of the oversampling drop (repeated neighbours) and the TTL pattern in false alarms; re-checked every number in the text against the outputs | Reviews and corrects the text |
 
+| 2026-11-29 | Independent spec-only review of Q1 and Q2 (separate agent, PDF as the only authority) | Fixed: Q2 described as using CV; 'twelve further pairs' (11 besides the identical pair); deeper anomalous-value audit (rate artefact); TTL interpretation rewritten around the overlap region with error rates; OvO/OvR justification with macro OvR added; grids extended (LR C 1e4, CNB alpha to 1e-10, GNB log1p vs no-log controlled comparison); all five confusion matrices; selection-bias note; lower bound for unavoidable errors; category 5 discussed; sd definition; Worms exclusion reason | Reviews and corrects the text |
+
 All numeric results in the report come from running the code in this repository.

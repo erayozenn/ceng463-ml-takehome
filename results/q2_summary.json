@@ -5,11 +5,12 @@
       "class_weight": "balanced"
     },
     "GaussianNB": {
-      "var_smoothing": 0.1
+      "var_smoothing": 0.1,
+      "log": true
     },
     "CategoricalNB": {
-      "alpha": 0.0001,
-      "n_bins": 160
+      "alpha": 1e-10,
+      "n_bins": 320
     },
     "kNN": {
       "n_neighbors": 5,
@@ -21,7 +22,7 @@
     "Dummy": 1.0,
     "LR": 0.27360475188714267,
     "GaussianNB": 0.03304046528894939,
-    "CategoricalNB": 0.4029204306397723,
+    "CategoricalNB": 0.4587303551540651,
     "kNN": 0.5800024749412201
   },
   "q2_metrics": {
@@ -31,6 +32,7 @@
       "macro_f1": 0.065,
       "weighted_f1": 0.3131,
       "roc_auc_ovo_macro": 0.5,
+      "roc_auc_ovr_macro": 0.5,
       "roc_auc_ovr_weighted": 0.5,
       "binary_roc_auc": 0.5,
       "binary_pr_auc": 0.5184
@@ -41,6 +43,7 @@
       "macro_f1": 0.4729,
       "weighted_f1": 0.7416,
       "roc_auc_ovo_macro": 0.9234,
+      "roc_auc_ovr_macro": 0.9491,
       "roc_auc_ovr_weighted": 0.9571,
       "binary_roc_auc": 0.9756,
       "binary_pr_auc": 0.9749
@@ -51,19 +54,21 @@
       "macro_f1": 0.3171,
       "weighted_f1": 0.5952,
       "roc_auc_ovo_macro": 0.8186,
+      "roc_auc_ovr_macro": 0.8277,
       "roc_auc_ovr_weighted": 0.8673,
       "binary_roc_auc": 0.9205,
       "binary_pr_auc": 0.8902
     },
     "CategoricalNB": {
-      "accuracy": 0.7351,
-      "balanced_accuracy": 0.504,
-      "macro_f1": 0.4507,
-      "weighted_f1": 0.7489,
-      "roc_auc_ovo_macro": 0.8823,
-      "roc_auc_ovr_weighted": 0.9388,
-      "binary_roc_auc": 0.952,
-      "binary_pr_auc": 0.939
+      "accuracy": 0.7425,
+      "balanced_accuracy": 0.4937,
+      "macro_f1": 0.4536,
+      "weighted_f1": 0.7536,
+      "roc_auc_ovo_macro": 0.8646,
+      "roc_auc_ovr_macro": 0.9212,
+      "roc_auc_ovr_weighted": 0.9433,
+      "binary_roc_auc": 0.9591,
+      "binary_pr_auc": 0.9522
     },
     "kNN": {
       "accuracy": 0.7841,
@@ -71,6 +76,7 @@
       "macro_f1": 0.5108,
       "weighted_f1": 0.7866,
       "roc_auc_ovo_macro": 0.8287,
+      "roc_auc_ovr_macro": 0.8544,
       "roc_auc_ovr_weighted": 0.945,
       "binary_roc_auc": 0.9738,
       "binary_pr_auc": 0.9671
@@ -85,10 +91,10 @@
     "GaussianNB|0.95": 0.2336,
     "GaussianNB|0.99": 0.2821,
     "GaussianNB|default 0.5": 0.307,
-    "CategoricalNB|0.9": 0.1444,
-    "CategoricalNB|0.95": 0.1755,
-    "CategoricalNB|0.99": 0.2014,
-    "CategoricalNB|default 0.5": 0.2048,
+    "CategoricalNB|0.9": 0.1359,
+    "CategoricalNB|0.95": 0.1709,
+    "CategoricalNB|0.99": 0.1991,
+    "CategoricalNB|default 0.5": 0.2032,
     "kNN|0.9": 0.0678,
     "kNN|0.95": 0.1136,
     "kNN|0.99": 0.1675,
@@ -196,6 +202,33 @@
     "false alarms predicted Fuzzers": 278,
     "missed attacks that are Fuzzers": 260
   },
+  "q2_conflict_bound": {
+    "val_rows_in_pool_conflict_groups": 636,
+    "val_rows_in_groups_with_several_val_labels": 636,
+    "n_such_groups": 133,
+    "min_errors_any_classifier": 503,
+    "candidate_errors_identical_category": 509
+  },
+  "q2_other_category": {
+    "top_pairs": {
+      "DoS -> Exploits": 39,
+      "Shellcode -> Reconnaissance": 29,
+      "Generic -> Exploits": 23,
+      "Exploits -> Fuzzers": 18,
+      "Exploits -> Shellcode": 11
+    },
+    "share_sbytes_ge_2000": 0.470873786407767
+  },
+  "q2_sttl254_share_val_overall": {
+    "Normal": 0.1829393627954779,
+    "attacks": 0.7498209596562425
+  },
+  "q2_error_rate_by_sttl254": {
+    "error_rate_sttl_254": 0.4046197767973008,
+    "error_rate_other_sttl": 0.04399243140964995,
+    "share_of_errors_at_254": 0.8934097421203439,
+    "share_of_rows_at_254": 0.47679742606113107
+  },
   "q2_sttl254_share": {
     "Normal correctly classified": 0.10989010989010989,
     "Normal misclassified (false alarms)": 0.9387755102040817,
@@ -224,6 +257,6 @@
       "Fuzzers -> Analysis": 58
     }
   },
-  "runtime_s": 409.2,
+  "runtime_s": 360.6,
   "seed": 463
 }

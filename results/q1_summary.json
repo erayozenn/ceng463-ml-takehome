@@ -32,6 +32,17 @@
       ]
     ],
     "pairs_abs_r_gt_095": 12,
+    "pairs_abs_r_gt_095_excluding_identical": 11,
+    "anomalies": {
+      "rows_above_p999_any_feature": 2738,
+      "rate_max": 1000000.003,
+      "rate_cap_rows": 3204,
+      "rate_cap_max_dur": 1e-06,
+      "rate_cap_attack_share": 0.9547440699126092,
+      "dur0_rows": 2657,
+      "dur0_max_rate": 0.001474,
+      "dur0_normal_share": 0.9898381633421152
+    },
     "id_decile_majority_share": [
       1.0,
       1.0,
@@ -267,6 +278,6 @@
     10
   ],
   "runtime_s_parts_acd": 93.1,
-  "runtime_s_parts_a": 27.0,
+  "runtime_s_parts_a": 67.0,
   "runtime_s_parts_cd": 331.5
 }

@@ -7,9 +7,10 @@ Exact duplicates,"67,601 rows (38.6%); Generic 40,000 -> 4,181 after dedup",Dedu
 Conflicting labels,"8,472 deduplicated training rows and 1,632 test rows share a feature vector with another class",Group-aware splits; irreducible error
 Train/test overlap,"2,030 deduplicated test rows have a feature vector seen in training",Removed from TEST
 Unseen categories,"only in the test file: state: ACC, CLO",handle_unknown='infrequent_if_exist'
-Anomalous values,"0 negative values; max skew 167 (trans_depth); sbytes median 430, max 12,965,233",log1p before scaling (non-tree models)
+Anomalous values,"0 negative values; max skew 167 (trans_depth); sbytes median 430, max 12,965,233; 2,738 rows (1.6%) above the 99.9th percentile of at least one feature",log1p before scaling (non-tree models); rows kept
+Inconsistent rate,"rate capped at 1,000,000 for 3,204 two-packet flows with dur <= 1e-6 (95% attacks); 2,657 flows with dur = 0 have rate ~0 (99% Normal)",Kept; class-linked measurement artefact (discussed)
 Identical columns,"is_ftp_login = ct_ftp_cmd on every row; is_ftp_login takes values [0, 1, 2, 4] despite its name",is_ftp_login dropped from model inputs
-Highly correlated,"12 numeric pairs with |r| > 0.95 (e.g. sbytes/sloss, dbytes/dloss, swin/dwin)",Kept; regularised LR; GaussianNB double-counts (discussed)
+Highly correlated,"11 further numeric pairs with |r| > 0.95 besides the identical pair (e.g. sbytes/sloss, dbytes/dloss, swin/dwin)",Kept; regularised LR; GaussianNB double-counts (discussed)
 Binary flags,is_sm_ips_ports (1.6% ones),Kept
 Target copy: label,binary attack/normal version of attack_cat,Dropped (target leak)
 Problematic predictor: id,"row number; file ordered in class blocks (first 2 deciles all Normal, last 3 mostly Generic); AUC 0.950 for attack vs normal",Dropped (ordering leak)

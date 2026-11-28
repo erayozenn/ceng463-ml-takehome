@@ -36,11 +36,14 @@ summary = {}
 BLUES = LinearSegmentedColormap.from_list("ramp", ["#ffffff", "#cce3fd", "#84b9f3", "#257de0", "#1757ac", "#0e3d7e"])
 
 GRIDS = {
-    # grids were widened after first runs left optima on the edge (GNB 0.1, CNB alpha 0.01 and 20-80 bins, LR C 100);
-    # LR is flat for C >= 10 and CNB is flat for alpha <= 0.01 and >= 160 bins, so the remaining edges are plateaus
-    "LR": {"C": [0.01, 0.1, 1, 10, 100, 1000], "class_weight": [None, "balanced"]},
-    "GaussianNB": {"var_smoothing": [1e-9, 1e-7, 1e-5, 1e-3, 1e-2, 1e-1, 0.3, 1, 3]},
-    "CategoricalNB": {"alpha": [1e-4, 1e-3, 0.01, 0.1, 1, 10], "n_bins": [20, 80, 160, 320]},
+    # grids were widened after first runs left optima on the edge (GNB 0.1, CNB alpha and bins, LR C).
+    # LR now peaks inside the grid; CNB alpha can only approach its natural limit 0 (unsmoothed counts),
+    # and the score changes by < 0.003 between alpha = 1e-4 and 1e-10, so that edge is a plateau.
+    # GaussianNB has a single numeric parameter, so its second comparison is a controlled representation
+    # choice: the same pipeline with and without the log1p step.
+    "LR": {"C": [0.01, 0.1, 1, 10, 100, 1000, 10000], "class_weight": [None, "balanced"]},
+    "GaussianNB": {"var_smoothing": [1e-9, 1e-7, 1e-5, 1e-3, 1e-2, 1e-1, 0.3, 1, 3], "log": [True, False]},
+    "CategoricalNB": {"alpha": [1e-10, 1e-8, 1e-6, 1e-4, 1e-3, 0.01, 0.1, 1, 10], "n_bins": [20, 80, 160, 320]},
     "kNN": {"n_neighbors": [1, 3, 5, 11, 21, 41], "weights": ["uniform", "distance"]},
 }
 CNB_MIN_CATEGORIES = 200     # > any code (proto has 133 levels); unseen codes get only smoothed mass
@@ -53,7 +56,8 @@ def make(model, p, cat, num):
         return Pipeline([("pre", pp.scaled(cat, num)),
                          ("m", LogisticRegression(C=p["C"], class_weight=p["class_weight"], max_iter=5000))])
     if model == "GaussianNB":
-        return Pipeline([("pre", pp.scaled(cat, num)), ("m", GaussianNB(var_smoothing=p["var_smoothing"]))])
+        return Pipeline([("pre", pp.scaled(cat, num, log=p.get("log", True))),
+                         ("m", GaussianNB(var_smoothing=p["var_smoothing"]))])
     if model == "CategoricalNB":
         return Pipeline([("pre", pp.catnb(cat, num, n_bins=p["n_bins"])),
                          ("m", CategoricalNB(alpha=p["alpha"], min_categories=max(CNB_MIN_CATEGORIES, p["n_bins"] + 2)))])
@@ -113,8 +117,9 @@ def plot_tuning(tab):
     axes[0].set_xlabel("C (inverse regularisation)")
     axes[0].set_title("Logistic regression", loc="left", fontsize=10)
     g = tab[tab.model == "GaussianNB"]
-    axes[1].plot(g.var_smoothing.astype(float), g.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[0],
-                 label="log1p + standardised")
+    for i, (lg, lab) in enumerate([("True", "log1p + standardised"), ("False", "standardised only")]):
+        s = g[g["log"] == lg]
+        axes[1].plot(s.var_smoothing.astype(float), s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[i], label=lab)
     axes[1].set_xscale("log")
     axes[1].set_xlabel("var_smoothing")
     axes[1].set_title("Gaussian NB", loc="left", fontsize=10)
@@ -135,7 +140,7 @@ def plot_tuning(tab):
     axes[3].set_title("k-NN", loc="left", fontsize=10)
     axes[0].set_ylabel("VALIDATION Macro-F1")
     for ax in axes:
-        ax.legend(fontsize=7.5, loc="lower center")
+        ax.legend(fontsize=7.5, loc="upper left" if ax is axes[1] else "lower center")
     save_fig(fig, "q2_tuning")
 
 
@@ -159,6 +164,7 @@ def evaluate(d, best, nb_family):
                      "macro_f1": f1_score(yva, pred, average="macro", labels=CLASS_ORDER, zero_division=0),
                      "weighted_f1": f1_score(yva, pred, average="weighted", labels=CLASS_ORDER, zero_division=0),
                      "roc_auc_ovo_macro": roc_auc_score(yva, proba, multi_class="ovo", average="macro", labels=classes),
+                     "roc_auc_ovr_macro": roc_auc_score(yva, proba, multi_class="ovr", average="macro", labels=classes),
                      "roc_auc_ovr_weighted": roc_auc_score(yva, proba, multi_class="ovr", average="weighted", labels=classes),
                      "binary_roc_auc": roc_auc_score(y_attack, score_attack),
                      "binary_pr_auc": average_precision_score(y_attack, score_attack)})
@@ -179,7 +185,8 @@ def evaluate(d, best, nb_family):
 
 
 def plot_confusions(yva, preds, names):
-    fig, axes = plt.subplots(2, 2, figsize=(11, 10))
+    fig, axes = plt.subplots(3, 2, figsize=(11, 15))
+    axes.ravel()[-1].axis("off")
     for ax, name in zip(axes.ravel(), names):
         cm = confusion_matrix(yva, preds[name], labels=CLASS_ORDER)
         rn = cm / cm.sum(axis=1, keepdims=True)
@@ -359,6 +366,28 @@ def error_analysis(d, fitted, preds, metrics, n_examples=12):
     summary["q2_pairs_by_category"] = {
         "false alarms predicted Fuzzers": int(((wrong["category"] == "false alarm (Normal -> attack)") & (wrong["pred"] == "Fuzzers")).sum()),
         "missed attacks that are Fuzzers": int(((wrong["category"] == "missed attack (attack -> Normal)") & (wrong[T] == "Fuzzers")).sum())}
+    # lower bound for any classifier: inside VALIDATION, rows sharing one feature vector but carrying several
+    # labels can only all be right for the majority label of that vector
+    vg = val.groupby("grp")[T]
+    multi = vg.transform("nunique") > 1
+    counts = val[multi].groupby("grp")[T].value_counts().unstack(fill_value=0)
+    summary["q2_conflict_bound"] = {
+        "val_rows_in_pool_conflict_groups": int(val["grp"].isin(conflict_grp).sum()),
+        "val_rows_in_groups_with_several_val_labels": int(multi.sum()),
+        "n_such_groups": int(len(counts)),
+        "min_errors_any_classifier": int((counts.sum(axis=1) - counts.max(axis=1)).sum()),
+        "candidate_errors_identical_category": int((wrong["category"] == "identical features, other label").sum())}
+    other = wrong[wrong["category"] == "other attack-type confusion"]
+    summary["q2_other_category"] = {"top_pairs": {f"{t} -> {q}": int(n) for (t, q), n in
+                                                  other.groupby([T, "pred"]).size().sort_values(ascending=False).head(5).items()},
+                                    "share_sbytes_ge_2000": float((other["sbytes"] >= 2000).mean())}
+    summary["q2_sttl254_share_val_overall"] = {"Normal": float((val.loc[val[T] == "Normal", "sttl"] == 254).mean()),
+                                               "attacks": float((val.loc[val[T] != "Normal", "sttl"] == 254).mean())}
+    s254, err = val["sttl"] == 254, val[T] != val["pred"]
+    summary["q2_error_rate_by_sttl254"] = {"error_rate_sttl_254": float(err[s254].mean()),
+                                           "error_rate_other_sttl": float(err[~s254].mean()),
+                                           "share_of_errors_at_254": float(s254[err].mean()),
+                                           "share_of_rows_at_254": float(s254.mean())}
     right = val[val[T] == val["pred"]]
     summary["q2_sttl254_share"] = {
         "Normal correctly classified": float((right.loc[right[T] == "Normal", "sttl"] == 254).mean()),
@@ -376,7 +405,7 @@ if __name__ == "__main__":
     tab, best, nb_family = tune(data)
     plot_tuning(tab)
     fitted, preds, probas, metrics = evaluate(data, best, nb_family)
-    plot_confusions(data["val"][T], preds, ["LR", nb_family, "kNN", "Dummy"])
+    plot_confusions(data["val"][T], preds, ["LR", "GaussianNB", "CategoricalNB", "kNN", "Dummy"])
     thresholds(data["val"][T], probas, ["LR", "GaussianNB", "CategoricalNB", "kNN"])
     imbalance(data, best)
     error_analysis(data, fitted, preds, metrics)

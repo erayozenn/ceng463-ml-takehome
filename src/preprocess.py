@@ -25,13 +25,16 @@ def _shift_plus_one(a):
     return a + 1
 
 
-def scaled(cat, num):
-    """For scale-sensitive models: k-NN (distances), logistic regression (penalty), GaussianNB (normality)."""
+def scaled(cat, num, log=True):
+    """For scale-sensitive models: k-NN (distances), logistic regression (penalty), GaussianNB (normality).
+    log=False drops the log1p step (used only for the controlled GaussianNB representation comparison, Q2b)."""
+    steps = [SimpleImputer(strategy="median")]
+    if log:
+        steps.append(FunctionTransformer(np.log1p, feature_names_out="one-to-one"))
+    steps.append(StandardScaler())
     return ColumnTransformer([
         ("cat", _onehot(), cat),
-        ("num", make_pipeline(SimpleImputer(strategy="median"),
-                              FunctionTransformer(np.log1p, feature_names_out="one-to-one"),
-                              StandardScaler()), num),
+        ("num", make_pipeline(*steps), num),
     ])
 
 
