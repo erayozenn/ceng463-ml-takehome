@@ -1,6 +1,7 @@
 # CENG463 Take-Home — Study Plan and Pipeline v2 (2026-11-28, after cross-review)
 
-Deadline: 2026-12-01 23:59 (upload zip to the Teams assignment; email not accepted).
+Official deadline: 2026-12-08 23:59 (moved from 2026-12-01; upload zip to the Teams assignment; email not accepted).
+Own target: upload on 2026-12-04 (4 days of buffer).
 Python 3.14, scikit-learn 1.8, pandas 3.0. Hardware: i5-12450H (hybrid P/E cores), 15.7 GB RAM, no GPU. Global seed: 463.
 v2 changes are marked [v2]; the review log is at the end.
 
@@ -99,7 +100,13 @@ Facts: inter-rater |diff| mean 1.07 (label-noise floor); 83 distinct target valu
 - Interpretation paragraphs are written by the student (exam LLM rule).
 
 ## Timeline
-11-28: shared src/, data scripts + checksums, Q1. 11-29: Q2 + Q4 (GB in background). 11-30: Q3 + Q5 (freeze, commit, test). 12-01: LaTeX report, GitHub public, zip, Teams upload.
+11-28: shared src/, data scripts + checksums, Q1.
+11-29: Q2 + Q4 (GB in background).
+11-30: Q3.
+12-01: Q5 (freeze commit, then the single test evaluation). All experiments done.
+12-02 – 12-03: LaTeX report (student writes interpretation paragraphs; Claude prepares skeleton, tables, figures, methods details).
+12-04: final check, repo public or access granted, zip, Teams upload.
+12-05 – 12-08: buffer only.
 
 ## v3 scope trim — stay close to the PDF (2026-11-28)
 - One test set per dataset: UNSW = deduplicated official test with train-overlapping feature vectors removed (sizes + class counts reported). No second test variant.
