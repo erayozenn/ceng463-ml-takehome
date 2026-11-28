@@ -13,7 +13,37 @@
     "auc_sttl": 0.8814373502191198,
     "dup_rows": 67601,
     "conflict_rows": 8472,
-    "test_overlap_removed": 2030
+    "test_conflict_rows": 1632,
+    "test_overlap_removed": 2030,
+    "nan_cells": 0,
+    "negative_values": 0,
+    "unseen_test_categories": {
+      "proto": [],
+      "service": [],
+      "state": [
+        "ACC",
+        "CLO"
+      ]
+    },
+    "identical_columns": [
+      [
+        "is_ftp_login",
+        "ct_ftp_cmd"
+      ]
+    ],
+    "pairs_abs_r_gt_095": 12,
+    "id_decile_majority_share": [
+      1.0,
+      1.0,
+      0.732,
+      0.431,
+      0.371,
+      0.368,
+      0.308,
+      0.641,
+      0.735,
+      0.77
+    ]
   },
   "q1b": {
     "seeds": 200,
@@ -46,51 +76,142 @@
     ],
     "infrequent_proto_levels": 101,
     "unseen_rows_routed_to_infrequent": "5/5",
-    "catnb_features_with_merged_bins": 33
+    "catnb_features_with_merged_bins": 32,
+    "nan_check": {
+      "GradientBoosting": "rejects NaN",
+      "AdaBoost": "rejects NaN"
+    },
+    "sklearn_version": "1.8.0"
   },
   "q1d": {
     "arms": [
       {
         "Arm": "A",
-        "Invalid procedure": "copies straddle CV folds (same rows and priors)",
+        "Invalid procedure": "copies of a flow straddle CV folds (same rows)",
         "Model": "k-NN",
-        "Macro-F1 VALID": 0.5129,
-        "Macro-F1 INVALID": 0.5247,
-        "Inflation": 0.0117
+        "Macro-F1 VALID": 0.5144,
+        "Macro-F1 INVALID": 0.528,
+        "Inflation mean": 0.0136,
+        "Inflation sd": 0.006,
+        "Runs inflated": "5/5"
       },
       {
-        "Arm": "B",
-        "Invalid procedure": "id (target-derived via file order) as feature",
+        "Arm": "B1",
+        "Invalid procedure": "id (row order, class blocks) as feature",
         "Model": "RF",
-        "Macro-F1 VALID": 0.5662,
-        "Macro-F1 INVALID": 0.6032,
-        "Inflation": 0.037
+        "Macro-F1 VALID": 0.5674,
+        "Macro-F1 INVALID": 0.6051,
+        "Inflation mean": 0.0376,
+        "Inflation sd": 0.0083,
+        "Runs inflated": "5/5"
+      },
+      {
+        "Arm": "B2",
+        "Invalid procedure": "label (binary copy of the target) as feature",
+        "Model": "RF",
+        "Macro-F1 VALID": 0.5674,
+        "Macro-F1 INVALID": 0.6088,
+        "Inflation mean": 0.0414,
+        "Inflation sd": 0.0043,
+        "Runs inflated": "5/5"
       },
       {
         "Arm": "C",
         "Invalid procedure": "scaler + SelectKBest(k=10) fitted on all rows",
         "Model": "LR",
-        "Macro-F1 VALID": 0.3164,
-        "Macro-F1 INVALID": 0.3161,
-        "Inflation": -0.0002
+        "Macro-F1 VALID": 0.3158,
+        "Macro-F1 INVALID": 0.3159,
+        "Inflation mean": 0.0001,
+        "Inflation sd": 0.0003,
+        "Runs inflated": "3/5"
       },
       {
         "Arm": "C-control",
-        "Invalid procedure": "same leak, 1,000 noise-only features, n=500 (mean of 10)",
+        "Invalid procedure": "same leak, 1,000 noise-only features, n=500",
         "Model": "LR",
         "Macro-F1 VALID": 0.0944,
         "Macro-F1 INVALID": 0.1497,
-        "Inflation": 0.0553
+        "Inflation mean": 0.0553,
+        "Inflation sd": 0.0282,
+        "Runs inflated": "10/10"
       },
       {
         "Arm": "C-control",
-        "Invalid procedure": "same leak, 1,000 noise-only features, n=2000 (mean of 10)",
+        "Invalid procedure": "same leak, 1,000 noise-only features, n=2000",
         "Model": "LR",
         "Macro-F1 VALID": 0.0752,
         "Macro-F1 INVALID": 0.0741,
-        "Inflation": -0.0011
+        "Inflation mean": -0.0011,
+        "Inflation sd": 0.0011,
+        "Runs inflated": "2/10"
       }
     ],
+    "cv_seeds": [
+      463,
+      1,
+      2,
+      3,
+      4
+    ],
+    "runs": {
+      "A_dedup": [
+        0.5198,
+        0.524,
+        0.5318,
+        0.5258,
+        0.5361
+      ],
+      "A_valid": [
+        0.5129,
+        0.5153,
+        0.507,
+        0.5115,
+        0.5254
+      ],
+      "A_invalid": [
+        0.5247,
+        0.5283,
+        0.5292,
+        0.5282,
+        0.5295
+      ],
+      "B_valid": [
+        0.5658,
+        0.5713,
+        0.5656,
+        0.5736,
+        0.5609
+      ],
+      "B_id": [
+        0.6062,
+        0.5986,
+        0.6081,
+        0.6025,
+        0.6099
+      ],
+      "B_label": [
+        0.6054,
+        0.6106,
+        0.6102,
+        0.6091,
+        0.6089
+      ],
+      "C_valid": [
+        0.3164,
+        0.3161,
+        0.3154,
+        0.3159,
+        0.3153
+      ],
+      "C_invalid": [
+        0.3161,
+        0.3162,
+        0.3153,
+        0.3165,
+        0.3155
+      ]
+    },
+    "dedup_valid_macro_f1_mean": 0.5275238890159123,
     "copies_share_in_expanded_train": 0.3886093667246727,
     "expanded_train_rows": 52868,
     "noise_control": {
@@ -98,17 +219,20 @@
         "valid_mean": 0.0944220139254415,
         "invalid_mean": 0.14968304374515334,
         "inflation_mean": 0.05526102981971186,
-        "inflation_std": 0.028188524122533712
+        "inflation_std": 0.028188524122533712,
+        "predicted_classes_mean": 8.1,
+        "top_predicted_class_share_mean": 0.8482
       },
       "2000": {
         "valid_mean": 0.07521971463473685,
         "invalid_mean": 0.07407736347107971,
         "inflation_mean": -0.0011423511636571293,
-        "inflation_std": 0.0011317347343630436
+        "inflation_std": 0.0011317347343630436,
+        "predicted_classes_mean": 4.25,
+        "top_predicted_class_share_mean": 0.9893750000000001
       }
     }
   },
-  "runtime_s": 1039.4,
   "seed": 463,
   "runtime_s_parts_d": 107.7,
   "runtime_s_parts_p": 26.6,
@@ -142,5 +266,7 @@
     10,
     10
   ],
-  "runtime_s_parts_acd": 93.1
+  "runtime_s_parts_acd": 93.1,
+  "runtime_s_parts_a": 27.0,
+  "runtime_s_parts_cd": 331.5
 }

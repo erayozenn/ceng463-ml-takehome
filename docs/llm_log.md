@@ -16,4 +16,6 @@ scientific interpretation is written by the student.
 
 | 2026-11-28 | Draft the report skeleton and the Q1 sections | Wrote `report/main.tex`, `references.bib`, sections 1-2 (incl. interpretation text, under the changed LLM rule); added checks to `src/q1.py` for every number in the text | Reviews and corrects the text |
 
+| 2026-11-28 | Independent review of Q1 against the exam PDF; simplify report language | A spec-only reviewer agent graded Q1 and listed gaps (identical column, label leak, single-run leakage arms, hard-coded audit text); each claim was re-checked with code, then fixed: audit computed in code, is_ftp_login dropped, arms repeated over 5 CV seeds, label arm added; report rewritten in plainer language | Requested the review; reviews the changes |
+
 All numeric results in the report come from running the code in this repository.

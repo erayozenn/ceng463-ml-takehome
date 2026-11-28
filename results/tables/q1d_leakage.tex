@@ -1,17 +1,18 @@
 \begin{table}[htbp]
 \centering\small
-\caption{Controlled leakage demonstration (5-fold CV on TRAIN). INVALID procedures are deliberately wrong and used only here.}
+\caption{Controlled leakage demonstration (5-fold CV on TRAIN; arms A-C: mean over 5 CV seeds, C-control: mean over 10 repetitions). INVALID procedures are deliberately wrong and used only here.}
 \label{tab:q1d_leakage}
-\begin{tabular}{lllrrr}
+\begin{tabular}{lllrrrrl}
 \toprule
- & Invalid procedure & Model & Macro-F1 VALID & Macro-F1 INVALID & Inflation \\
-Arm &  &  &  &  &  \\
+ & Invalid procedure & Model & Macro-F1 VALID & Macro-F1 INVALID & Inflation mean & Inflation sd & Runs inflated \\
+Arm &  &  &  &  &  &  &  \\
 \midrule
-A & copies straddle CV folds (same rows and priors) & k-NN & 0.513 & 0.525 & 0.012 \\
-B & id (target-derived via file order) as feature & RF & 0.566 & 0.603 & 0.037 \\
-C & scaler + SelectKBest(k=10) fitted on all rows & LR & 0.316 & 0.316 & -0.000 \\
-C-control & same leak, 1,000 noise-only features, n=500 (mean of 10) & LR & 0.094 & 0.150 & 0.055 \\
-C-control & same leak, 1,000 noise-only features, n=2000 (mean of 10) & LR & 0.075 & 0.074 & -0.001 \\
+A & copies of a flow straddle CV folds (same rows) & k-NN & 0.514 & 0.528 & 0.014 & 0.006 & 5/5 \\
+B1 & id (row order, class blocks) as feature & RF & 0.567 & 0.605 & 0.038 & 0.008 & 5/5 \\
+B2 & label (binary copy of the target) as feature & RF & 0.567 & 0.609 & 0.041 & 0.004 & 5/5 \\
+C & scaler + SelectKBest(k=10) fitted on all rows & LR & 0.316 & 0.316 & 0.000 & 0.000 & 3/5 \\
+C-control & same leak, 1,000 noise-only features, n=500 & LR & 0.094 & 0.150 & 0.055 & 0.028 & 10/10 \\
+C-control & same leak, 1,000 noise-only features, n=2000 & LR & 0.075 & 0.074 & -0.001 & 0.001 & 2/10 \\
 \bottomrule
 \end{tabular}
 \end{table}

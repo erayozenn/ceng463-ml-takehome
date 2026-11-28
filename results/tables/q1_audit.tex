@@ -12,12 +12,15 @@ Raw size & 175,341 (training file) + 82,332 (test file); file names swapped & Fi
 Features & 3 categorical (proto 133, service 13, state 9 levels), 39 numeric & Encoding + scaling needed \\
 Missing values & 0 NaN cells; service = '-' in 53.7\% of rows & '-' kept as its own category \\
 Exact duplicates & 67,601 rows (38.6\%); Generic 40,000 -> 4,181 after dedup & Dedup before splitting \\
-Conflicting labels & 8,472 deduplicated rows share a feature vector with another class & Group-aware splits; irreducible error \\
+Conflicting labels & 8,472 deduplicated training rows and 1,632 test rows share a feature vector with another class & Group-aware splits; irreducible error \\
 Train/test overlap & 2,030 deduplicated test rows have a feature vector seen in training & Removed from TEST \\
-Unseen categories & state ACC, CLO occur only in the test file & handle\_unknown='infrequent\_if\_exist' \\
-Anomalous values & no negatives; max skew 167 (trans\_depth); sbytes median 430, max 12,965,233 & log1p before scaling (non-tree models) \\
-Near-constant & is\_sm\_ips\_ports & Kept; little information \\
-Problematic predictor: id & row number, file sorted by class; AUC 0.950 for attack vs normal & Dropped (order leak) \\
+Unseen categories & only in the test file: state: ACC, CLO & handle\_unknown='infrequent\_if\_exist' \\
+Anomalous values & 0 negative values; max skew 167 (trans\_depth); sbytes median 430, max 12,965,233 & log1p before scaling (non-tree models) \\
+Identical columns & is\_ftp\_login = ct\_ftp\_cmd on every row; is\_ftp\_login takes values [0, 1, 2, 4] despite its name & is\_ftp\_login dropped from model inputs \\
+Highly correlated & 12 numeric pairs with |r| > 0.95 (e.g. sbytes/sloss, dbytes/dloss, swin/dwin) & Kept; regularised LR; GaussianNB double-counts (discussed) \\
+Binary flags & is\_sm\_ips\_ports (1.6\% ones) & Kept \\
+Target copy: label & binary attack/normal version of attack\_cat & Dropped (target leak) \\
+Problematic predictor: id & row number; file ordered in class blocks (first 2 deciles all Normal, last 3 mostly Generic); AUC 0.950 for attack vs normal & Dropped (ordering leak) \\
 Problematic predictor: sttl & AUC 0.881 alone (testbed TTL artefact) & Kept; discussed as shortcut \\
 \bottomrule
 \end{tabular}

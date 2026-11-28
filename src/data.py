@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
-from config import (SEED, SPLITS, UNSW_CAT, UNSW_DIR, UNSW_DROP, UNSW_SUBSAMPLE_FOLDS,
+from config import (SEED, SPLITS, UNSW_CAT, UNSW_DIR, UNSW_DROP, UNSW_REDUNDANT, UNSW_SUBSAMPLE_FOLDS,
                     UNSW_TARGET, UNSW_VAL_FOLDS)
 
 
@@ -41,11 +41,13 @@ def feature_hash(df: pd.DataFrame, cols) -> np.ndarray:
 def load_unsw_splits():
     """Build the fixed partition. Returns a dict of DataFrames plus bookkeeping."""
     train_file, test_file = load_unsw_raw()
-    cat, num = unsw_features(train_file)
-    feats = cat + num
+    cat, num_all = unsw_features(train_file)
+    raw_feats = cat + num_all                       # all 42 recorded features: define duplicates and groups
+    num = [c for c in num_all if c not in UNSW_REDUNDANT]
+    feats = cat + num                               # model inputs (41)
 
-    pool = train_file.drop_duplicates(subset=feats + [UNSW_TARGET]).reset_index(drop=True)
-    pool["grp"] = feature_hash(pool, feats)
+    pool = train_file.drop_duplicates(subset=raw_feats + [UNSW_TARGET]).reset_index(drop=True)
+    pool["grp"] = feature_hash(pool, raw_feats)
 
     n_splits, n_take = UNSW_SUBSAMPLE_FOLDS
     sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=SEED)
@@ -57,9 +59,9 @@ def load_unsw_splits():
     train, val = sub.iloc[tr_idx].reset_index(drop=True), sub.iloc[va_idx].reset_index(drop=True)
     assert not set(train["grp"]) & set(val["grp"]), "a feature-vector group straddles TRAIN/VALIDATION"
 
-    test = test_file.drop_duplicates(subset=feats + [UNSW_TARGET]).reset_index(drop=True)
-    seen = set(feature_hash(train_file, feats))
-    test = test[~pd.Series(feature_hash(test, feats)).isin(seen).to_numpy()].reset_index(drop=True)
+    test = test_file.drop_duplicates(subset=raw_feats + [UNSW_TARGET]).reset_index(drop=True)
+    seen = set(feature_hash(train_file, raw_feats))
+    test = test[~pd.Series(feature_hash(test, raw_feats)).isin(seen).to_numpy()].reset_index(drop=True)
 
     # persist the row ids of each split so the partition can be checked independently
     pd.Series(train["id"]).to_csv(SPLITS / "unsw_train_ids.csv", index=False)
@@ -67,7 +69,8 @@ def load_unsw_splits():
     pd.Series(test["id"]).to_csv(SPLITS / "unsw_test_ids.csv", index=False)
 
     return {"train_file": train_file, "test_file": test_file, "pool": pool, "sub": sub,
-            "train": train, "val": val, "test": test, "cat": cat, "num": num, "feats": feats}
+            "train": train, "val": val, "test": test, "cat": cat, "num": num, "feats": feats,
+            "raw_feats": raw_feats, "num_all": num_all}
 
 
 def xy(df: pd.DataFrame, feats):
