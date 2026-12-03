@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Correlated feature groups: Macro-F1 drop when the whole group is shuffled together vs. the sum of single-column drops (VALIDATION, 5 shuffles); Spearman correlation measured on TRAIN.}
+\label{tab:q4_group_permutation}
+\begin{tabular}{llrrrr}
+\toprule
+ &  & joint\_drop & joint\_std & sum\_single\_drops & max\_abs\_spearman\_in\_group \\
+model & group &  &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{RandomForest} & TTL (sttl, dttl, ct\_state\_ttl) & 0.234 & 0.004 & 0.234 & 0.823 \\
+ & size (sbytes, spkts, smean) & 0.231 & 0.003 & 0.233 & 0.885 \\
+ & dest. size (dbytes, dpkts, dmean) & 0.130 & 0.006 & 0.096 & 0.969 \\
+\cline{1-6}
+\multirow[t]{3}{*}{GradientBoosting} & TTL (sttl, dttl, ct\_state\_ttl) & 0.200 & 0.009 & 0.170 & 0.823 \\
+ & size (sbytes, spkts, smean) & 0.245 & 0.005 & 0.248 & 0.885 \\
+ & dest. size (dbytes, dpkts, dmean) & 0.130 & 0.014 & 0.190 & 0.969 \\
+\cline{1-6}
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Tree diversity vs. max\_features (100 trees, max\_depth as selected; VALIDATION). 1.0 = plain bagging. Agreement averaged over the first 2,000 tree pairs.}
+\label{tab:q4_tree_correlation}
+\begin{tabular}{lrrrrr}
+\toprule
+ & features\_per\_split & mean\_pairwise\_corr\_correctness & mean\_pairwise\_agreement & mean\_single\_tree\_val\_macro\_f1 & forest\_val\_macro\_f1 \\
+max\_features &  &  &  &  &  \\
+\midrule
+sqrt & 8 & 0.524 & 0.759 & 0.501 & 0.540 \\
+0.3 & 20 & 0.532 & 0.770 & 0.515 & 0.547 \\
+0.6 & 40 & 0.539 & 0.775 & 0.523 & 0.555 \\
+1.0 & 67 & 0.544 & 0.776 & 0.520 & 0.549 \\
+\bottomrule
+\end{tabular}
+\end{table}

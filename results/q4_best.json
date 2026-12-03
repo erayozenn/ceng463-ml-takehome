@@ -1,0 +1,28 @@
+{
+  "DecisionTree": {
+    "criterion": "entropy",
+    "max_depth": 12,
+    "min_samples_leaf": 1,
+    "ccp_alpha": 0.0001
+  },
+  "RandomForest": {
+    "n_estimators": 50,
+    "max_depth": null,
+    "max_features": 0.6
+  },
+  "AdaBoost": {
+    "learning_rate": 1.0,
+    "n_estimators": 147,
+    "base_depth": 3
+  },
+  "GradientBoosting": {
+    "learning_rate": 0.3,
+    "n_estimators": 202,
+    "base_depth": 3
+  },
+  "kNN": {
+    "n_neighbors": 5,
+    "weights": "distance"
+  },
+  "best_tree_ensemble": "RandomForest"
+}

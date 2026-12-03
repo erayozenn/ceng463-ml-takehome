@@ -1,0 +1,8 @@
+leaf,path,train_n,predicted,train_purity,train_mix,val_n,val_accuracy
+3,sttl <= 61 AND sinpkt <= 0.0005 AND dbytes <= 14,21,Backdoor,0.19047619047619047,"Backdoor 4, Exploits 4, Reconnaissance 4",12,0.16666666666666666
+4,sttl <= 61 AND sinpkt <= 0.0005 AND dbytes > 14,2,Normal,1.0,Normal 2,3,1.0
+5,sttl <= 61 AND sinpkt > 0.0005,11947,Normal,1.0,Normal 11947,3021,1.0
+8,sttl > 61 AND ct_srv_dst <= 1.5 AND dbytes <= 917,4892,Exploits,0.34587080948487325,"Exploits 1692, Reconnaissance 1567, Fuzzers 599",1139,0.3301141352063213
+9,sttl > 61 AND ct_srv_dst <= 1.5 AND dbytes > 917,3841,Exploits,0.8250455610518094,"Exploits 3169, DoS 428, Generic 90",988,0.8380566801619433
+11,sttl > 61 AND ct_srv_dst > 1.5 AND service_dns <= 0.5,10559,Fuzzers,0.39577611516242067,"Fuzzers 4179, Normal 3304, Exploits 1049",2645,0.39243856332703214
+12,sttl > 61 AND ct_srv_dst > 1.5 AND service_dns > 0.5,1061,Generic,0.9340245051837889,"Generic 991, Exploits 39, Fuzzers 28",273,0.945054945054945

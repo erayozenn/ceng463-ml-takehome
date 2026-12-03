@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Built-in importance (impurity / MDI, summed over one-hot columns, from TRAIN) vs. permutation importance (mean Macro-F1 drop over 5 shuffles of the raw column on VALIDATION); top 12 by permutation.}
+\label{tab:q4_importance}
+\begin{tabular}{llrrrrr}
+\toprule
+ &  & builtin & builtin\_rank & perm\_mean & perm\_std & perm\_rank \\
+\midrule
+\multirow[t]{12}{*}{RandomForest} & sttl & 0.239 & 1 & 0.223 & 0.007 & 1 \\
+ & sbytes & 0.078 & 3 & 0.149 & 0.004 & 2 \\
+ & service & 0.050 & 6 & 0.118 & 0.006 & 3 \\
+ & smean & 0.059 & 4 & 0.073 & 0.005 & 4 \\
+ & ct\_dst\_src\_ltm & 0.026 & 10 & 0.067 & 0.008 & 5 \\
+ & ct\_srv\_dst & 0.078 & 2 & 0.049 & 0.011 & 6 \\
+ & dbytes & 0.053 & 5 & 0.048 & 0.010 & 7 \\
+ & dmean & 0.037 & 8 & 0.045 & 0.010 & 8 \\
+ & ct\_flw\_http\_mthd & 0.002 & 35 & 0.020 & 0.001 & 9 \\
+ & dload & 0.036 & 9 & 0.020 & 0.009 & 10 \\
+ & proto & 0.011 & 26 & 0.015 & 0.003 & 11 \\
+ & djit & 0.013 & 23 & 0.015 & 0.008 & 12 \\
+\cline{1-7}
+\multirow[t]{12}{*}{GradientBoosting} & sttl & 0.358 & 1 & 0.154 & 0.004 & 1 \\
+ & smean & 0.046 & 5 & 0.126 & 0.011 & 2 \\
+ & sbytes & 0.061 & 4 & 0.119 & 0.013 & 3 \\
+ & dmean & 0.029 & 9 & 0.101 & 0.010 & 4 \\
+ & service & 0.010 & 13 & 0.079 & 0.004 & 5 \\
+ & dbytes & 0.018 & 10 & 0.055 & 0.010 & 6 \\
+ & proto & 0.158 & 2 & 0.052 & 0.002 & 7 \\
+ & ct\_dst\_src\_ltm & 0.036 & 7 & 0.044 & 0.010 & 8 \\
+ & dpkts & 0.003 & 28 & 0.034 & 0.013 & 9 \\
+ & sjit & 0.008 & 16 & 0.033 & 0.004 & 10 \\
+ & ct\_dst\_sport\_ltm & 0.029 & 8 & 0.024 & 0.002 & 11 \\
+ & dloss & 0.004 & 25 & 0.023 & 0.002 & 12 \\
+\cline{1-7}
+\bottomrule
+\end{tabular}
+\end{table}

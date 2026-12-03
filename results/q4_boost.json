@@ -1,0 +1,81 @@
+{
+  "best": {
+    "AdaBoost": {
+      "learning_rate": 1.0,
+      "n_estimators": 147,
+      "base_depth": 3,
+      "val_macro_f1": 0.5094127707498207
+    },
+    "GradientBoosting": {
+      "learning_rate": 0.3,
+      "n_estimators": 202,
+      "base_depth": 3,
+      "val_macro_f1": 0.561051342509904
+    }
+  },
+  "fits": [
+    {
+      "model": "GradientBoosting",
+      "learning_rate": 0.03,
+      "base_depth": 3,
+      "fit_s_parallel": 1135.7644405001774,
+      "n_fitted": 300
+    },
+    {
+      "model": "GradientBoosting",
+      "learning_rate": 0.1,
+      "base_depth": 3,
+      "fit_s_parallel": 1148.667909100186,
+      "n_fitted": 300
+    },
+    {
+      "model": "GradientBoosting",
+      "learning_rate": 0.3,
+      "base_depth": 3,
+      "fit_s_parallel": 1162.2106395000592,
+      "n_fitted": 300
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 0.1,
+      "base_depth": 1,
+      "fit_s_parallel": 115.30946430005133,
+      "n_fitted": 400
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 0.1,
+      "base_depth": 3,
+      "fit_s_parallel": 217.8748309002258,
+      "n_fitted": 400
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 0.5,
+      "base_depth": 1,
+      "fit_s_parallel": 115.82391320029274,
+      "n_fitted": 400
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 0.5,
+      "base_depth": 3,
+      "fit_s_parallel": 217.47611920023337,
+      "n_fitted": 400
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 1.0,
+      "base_depth": 1,
+      "fit_s_parallel": 116.32312810001895,
+      "n_fitted": 400
+    },
+    {
+      "model": "AdaBoost",
+      "learning_rate": 1.0,
+      "base_depth": 3,
+      "fit_s_parallel": 219.20758570032194,
+      "n_fitted": 400
+    }
+  ]
+}

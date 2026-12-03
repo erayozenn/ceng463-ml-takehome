@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Effect of removing sttl, dttl and ct\_state\_ttl (VALIDATION; same tuned hyperparameters, refit on TRAIN).}
+\label{tab:q4_ttl_ablation}
+\begin{tabular}{lrrrrr}
+\toprule
+ & val\_macro\_f1\_with\_ttl & val\_macro\_f1\_without\_ttl & val\_accuracy\_with\_ttl & val\_accuracy\_without\_ttl & delta\_macro\_f1 \\
+model &  &  &  &  &  \\
+\midrule
+RandomForest & 0.567 & 0.565 & 0.817 & 0.816 & -0.002 \\
+kNN & 0.510 & 0.502 & 0.784 & 0.780 & -0.008 \\
+\bottomrule
+\end{tabular}
+\end{table}

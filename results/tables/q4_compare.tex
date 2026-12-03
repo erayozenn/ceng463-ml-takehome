@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Tuned tree models and the strongest Q2 classifier (k-NN) on VALIDATION; fit on TRAIN, one thread. HistGB is an extra speed reference with the selected GradientBoosting settings.}
+\label{tab:q4_compare}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & val\_macro\_f1 & val\_accuracy & train\_macro\_f1 & fit\_s & predict\_s\_val & predict\_ms\_per\_1k \\
+model &  &  &  &  &  &  \\
+\midrule
+DecisionTree & 0.591 & 0.794 & 0.683 & 1.399 & 0.020 & 2.486 \\
+RandomForest & 0.567 & 0.817 & 0.810 & 13.327 & 0.085 & 10.508 \\
+AdaBoost & 0.509 & 0.751 & 0.489 & 44.004 & 0.551 & 68.138 \\
+GradientBoosting & 0.561 & 0.811 & 0.640 & 440.886 & 0.210 & 25.926 \\
+HistGB (extra) & 0.600 & 0.819 & 0.761 & 19.364 & 1.385 & 171.445 \\
+kNN & 0.510 & 0.784 & 0.824 & 0.242 & 1.931 & 238.940 \\
+\bottomrule
+\end{tabular}
+\end{table}
