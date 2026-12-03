@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Outlier audit of text-derived counts on TRAIN (kept; log1p in the pipeline).}
+\label{tab:q3a_outliers}
+\begin{tabular}{lrrr}
+\toprule
+ & n\_words & n\_digits & n\_versions \\
+\midrule
+median & 35.000 & 5.000 & 1.000 \\
+Q3 + 3 IQR & 139.000 & 35.000 & 4.000 \\
+rows above & 441.000 & 812.000 & 1334.000 \\
+share above & 0.018 & 0.034 & 0.056 \\
+max & 604.000 & 755.000 & 82.000 \\
+mean target above & 7.243 & 7.399 & 6.897 \\
+mean target rest & 7.138 & 7.131 & 7.155 \\
+\bottomrule
+\end{tabular}
+\end{table}

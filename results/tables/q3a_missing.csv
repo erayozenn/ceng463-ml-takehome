@@ -1,0 +1,8 @@
+,TRAIN,VALIDATION
+description empty,0.0,0.0
+CVSS score/vector in text (masked),0.00175,0.0033333333333333335
+CNA CWE missing,0.539375,0.3715
+CNA CWE = NVD-CWE-noinfo/Other,0.0,0.0
+CNA gave > 1 CWE (first kept),0.014041666666666666,0.030666666666666665
+has NVD/ADP CWE (excluded),0.8123333333333334,0.7125
+CNA v3.1 score present (reference only),0.38404166666666667,0.621

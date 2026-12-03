@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Random forest VALIDATION MAE by input characteristic.}
+\label{tab:q3e_by_input}
+\begin{tabular}{llrr}
+\toprule
+ &  & n & MAE \\
+\midrule
+\multirow[t]{4}{*}{description words (quartile)} & (30.0, 50.0] & 1481 & 0.895 \\
+ & (4.999, 30.0] & 1525 & 0.880 \\
+ & (50.0, 76.0] & 1502 & 0.789 \\
+ & (76.0, 591.0] & 1492 & 1.063 \\
+\cline{1-4}
+\multirow[t]{2}{*}{CWE} & CNA CWE missing & 2229 & 1.000 \\
+ & CNA CWE present & 3771 & 0.851 \\
+\cline{1-4}
+\multirow[t]{2}{*}{template} & Linux kernel template (absent from TRAIN) & 1061 & 1.161 \\
+ & other & 4939 & 0.852 \\
+\cline{1-4}
+\bottomrule
+\end{tabular}
+\end{table}

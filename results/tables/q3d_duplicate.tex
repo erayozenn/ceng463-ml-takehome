@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Controlled correlated-predictor demo: column 'escalation' duplicated.}
+\label{tab:q3d_duplicate}
+\begin{tabular}{llrrrrr}
+\toprule
+ &  & r(original, copy) & coef original & coef copy & sum & val MAE \\
+setting & model &  &  &  &  &  \\
+\midrule
+\multirow[t]{2}{*}{original} & Ridge & NaN & 3.041 & NaN & 3.041 & 0.931 \\
+ & Lasso & NaN & 8.584 & NaN & 8.584 & 0.981 \\
+\cline{1-7}
+\multirow[t]{2}{*}{+ exact copy} & Ridge & 1.000 & 2.282 & 2.282 & 4.564 & 0.931 \\
+ & Lasso & 1.000 & 4.474 & 4.110 & 8.584 & 0.981 \\
+\cline{1-7}
+\multirow[t]{2}{*}{+ noisy copy} & Ridge & 0.995 & 2.303 & 2.222 & 4.525 & 0.931 \\
+ & Lasso & 0.995 & 8.585 & 0.000 & 8.585 & 0.981 \\
+\cline{1-7}
+\bottomrule
+\end{tabular}
+\end{table}

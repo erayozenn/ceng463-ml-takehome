@@ -1,0 +1,24 @@
+{
+  "params": {
+    "Dummy (mean)": {},
+    "OLS (reduced)": {},
+    "Ridge": {
+      "model__alpha": 3.1622776601683795
+    },
+    "Lasso": {
+      "model__alpha": 0.00031622776601683794
+    },
+    "Decision tree": {
+      "model__max_depth": 32,
+      "model__min_samples_leaf": 50
+    },
+    "Random forest": {
+      "model__max_features": 0.05,
+      "model__min_samples_leaf": 1
+    }
+  },
+  "selected_by_val_mae": "Random forest",
+  "tfidf_max_features": 20000,
+  "ols_terms": 500,
+  "note": "hyperparameters by forward-chaining CV inside TRAIN; refit on TRAIN"
+}

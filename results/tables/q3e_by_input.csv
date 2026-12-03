@@ -1,0 +1,9 @@
+,,n,MAE
+description words (quartile),"(30.0, 50.0]",1481,0.8951829480295388
+description words (quartile),"(4.999, 30.0]",1525,0.8802267278879189
+description words (quartile),"(50.0, 76.0]",1502,0.7890224216917134
+description words (quartile),"(76.0, 591.0]",1492,1.0628235701519175
+CWE,CNA CWE missing,2229,1.0002445676903928
+CWE,CNA CWE present,3771,0.8510769049924563
+template,Linux kernel template (absent from TRAIN),1061,1.1613367342130034
+template,other,4939,0.8517468870436204

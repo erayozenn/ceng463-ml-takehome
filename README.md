@@ -40,7 +40,8 @@ python src/q1.py                    # Q1 (~17 min) -> results/tables/q1*, result
 python src/q2.py                    # Q2 (~6 min) -> results/tables/q2*, results/figures/q2*, results/q2_best.json
 python src/q4.py boost              # Q4 boosting curves (~21 min, 9 parallel processes) -> results/q4_boost.json
 python src/q4.py main               # Q4 trees, forest, comparison, importance (~30 min) -> results/q4_best.json
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/q1.ipynb notebooks/q2.ipynb notebooks/q4.ipynb   # display outputs
+python src/q3.py                    # Q3 CVSS regression (~25 min) -> results/tables/q3*, results/figures/q3*, results/q3_best.json
+python -m jupyter nbconvert --to notebook --execute --inplace notebooks/q1.ipynb notebooks/q2.ipynb notebooks/q3.ipynb notebooks/q4.ipynb   # display outputs
 ```
 The fixed TRAIN / VALIDATION / TEST partition is built by `src/data.py` (seed 463); the row ids of each split are
 saved in `results/splits/` so the partition can be checked independently.

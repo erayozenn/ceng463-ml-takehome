@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Q3 models: TRAIN and VALIDATION (2024) metrics in CVSS points; CV = forward-chaining MAE.}
+\label{tab:q3_compare}
+\begin{tabular}{llllllllll}
+\toprule
+ & TRAIN MAE & TRAIN RMSE & TRAIN R2 & VAL MAE & VAL RMSE & VAL R2 & CV MAE & refit s & best params \\
+\midrule
+Dummy (mean) & 1.456 & 1.722 & 0.000 & 1.489 & 1.707 & -0.017 & 1.476 & 1.786 & - \\
+OLS (reduced) & 0.931 & 1.222 & 0.497 & 0.956 & 1.250 & 0.454 & 1.046 & 2.519 & p=636 \\
+Ridge & 0.741 & 0.992 & 0.668 & 0.931 & 1.210 & 0.488 & 0.975 & 2.058 & alpha=3.1622776601683795 \\
+Lasso & 0.922 & 1.212 & 0.504 & 0.981 & 1.264 & 0.442 & 0.989 & 2.375 & alpha=0.00031622776601683794 \\
+Decision tree & 0.900 & 1.230 & 0.490 & 0.988 & 1.314 & 0.397 & 1.090 & 4.498 & max\_depth=32, min\_samples\_leaf=50 \\
+Random forest & 0.293 & 0.427 & 0.939 & 0.906 & 1.206 & 0.492 & 0.957 & 82.757 & max\_features=0.05, min\_samples\_leaf=1 \\
+\bottomrule
+\end{tabular}
+\end{table}

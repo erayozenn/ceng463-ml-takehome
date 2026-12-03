@@ -1,0 +1,453 @@
+{
+  "q3_info": {
+    "rows_primary_2021_2025": 101623,
+    "rows_after_dedup": 98398,
+    "duplicate_description_groups_2021_2024": 1379,
+    "duplicate_groups_with_conflicting_scores_2021_2024": 357,
+    "rows_with_cvss_in_text_masked": 188,
+    "pool_rows_per_year": {
+      "2021": 13598,
+      "2022": 21602,
+      "2023": 24504,
+      "2024": 22418,
+      "2025": 16276
+    }
+  },
+  "q3_split_sizes": {
+    "train": 24000,
+    "val": 6000,
+    "test": 6000
+  },
+  "q3_target_top_values": {
+    "9.8": 3384,
+    "7.5": 2800,
+    "8.8": 2529,
+    "7.8": 2293,
+    "6.1": 1807,
+    "5.4": 1609,
+    "6.5": 1591,
+    "5.5": 1576
+  },
+  "q3_numeric_top_corr_pairs": {
+    "n_digits ~ n_versions": 0.592874306208782,
+    "n_digits ~ n_words": 0.3359667911842162,
+    "n_versions ~ n_words": 0.2820089127665545,
+    "kw_code_exec ~ kw_remote": 0.23877112636642875,
+    "kw_remote ~ n_words": 0.19590476044309177,
+    "kw_user_action ~ n_words": 0.17053980404362787
+  },
+  "q3_corr_with_target": {
+    "kw_xss": -0.36353169096414906,
+    "kw_info": -0.14378765504682195,
+    "kw_auth": -0.1126425336679186,
+    "kw_user_action": -0.07044515640454597,
+    "kw_physical": -0.06714627187885312,
+    "kw_local": -0.06619296846493421,
+    "n_words": -0.058815078060063655,
+    "kw_dos": -0.0506260642056637,
+    "n_versions": -0.035276827627533563,
+    "kw_unauth": 0.0502510913140888,
+    "n_digits": 0.05888444973232499,
+    "kw_remote": 0.1663056015247601,
+    "kw_sqli": 0.22666986854177307,
+    "kw_code_exec": 0.2819416619718685
+  },
+  "q3_longest_description": {
+    "id": "CVE-2023-26489",
+    "n_words": 604,
+    "score": 9.9
+  },
+  "q3_most_digits": {
+    "id": "CVE-2021-38514",
+    "n_digits": 755,
+    "score": 2.7,
+    "start": "Certain NETGEAR devices are affected by authentication bypass. This affects D3600 before 1.0.0.72, D6000 before 1.0.0.72, D6100 before 1.0.0.63, D6200 before 1."
+  },
+  "q3_val_human_disagreement": {
+    "rows": 3726,
+    "MAE NVD vs CNA": 1.3232420826623728,
+    "identical share": 0.2536231884057971
+  },
+  "q3_ols_design": {
+    "n": 24000,
+    "columns_incl_intercept": 637,
+    "rank": 635,
+    "condition_number": 4.775826479176393e+16,
+    "condition_number_nonzero_sv": 2886.8730926180256
+  },
+  "q3_compare": {
+    "Dummy (mean)": {
+      "TRAIN MAE": 1.4565,
+      "TRAIN RMSE": 1.722,
+      "TRAIN R2": 0.0,
+      "VAL MAE": 1.489,
+      "VAL RMSE": 1.7067,
+      "VAL R2": -0.0175,
+      "CV MAE": 1.4764,
+      "refit s": 1.7863,
+      "search s": 5.9798
+    },
+    "OLS (reduced)": {
+      "TRAIN MAE": 0.9314,
+      "TRAIN RMSE": 1.2219,
+      "TRAIN R2": 0.4965,
+      "VAL MAE": 0.9556,
+      "VAL RMSE": 1.2503,
+      "VAL R2": 0.454,
+      "CV MAE": 1.0458,
+      "refit s": 2.5189,
+      "search s": 6.5446
+    },
+    "Ridge": {
+      "TRAIN MAE": 0.7407,
+      "TRAIN RMSE": 0.9919,
+      "TRAIN R2": 0.6682,
+      "VAL MAE": 0.931,
+      "VAL RMSE": 1.2103,
+      "VAL R2": 0.4883,
+      "CV MAE": 0.9754,
+      "refit s": 2.0579,
+      "search s": 18.3715
+    },
+    "Lasso": {
+      "TRAIN MAE": 0.9217,
+      "TRAIN RMSE": 1.2123,
+      "TRAIN R2": 0.5044,
+      "VAL MAE": 0.9812,
+      "VAL RMSE": 1.264,
+      "VAL R2": 0.4419,
+      "CV MAE": 0.9891,
+      "refit s": 2.3752,
+      "search s": 73.0526
+    },
+    "Decision tree": {
+      "TRAIN MAE": 0.9,
+      "TRAIN RMSE": 1.23,
+      "TRAIN R2": 0.4898,
+      "VAL MAE": 0.9879,
+      "VAL RMSE": 1.314,
+      "VAL R2": 0.3969,
+      "CV MAE": 1.0897,
+      "refit s": 4.498,
+      "search s": 44.0453
+    },
+    "Random forest": {
+      "TRAIN MAE": 0.2935,
+      "TRAIN RMSE": 0.4268,
+      "TRAIN R2": 0.9386,
+      "VAL MAE": 0.9065,
+      "VAL RMSE": 1.2057,
+      "VAL R2": 0.4922,
+      "CV MAE": 0.9573,
+      "refit s": 82.7574,
+      "search s": 184.4789
+    }
+  },
+  "q3_selected": "Random forest",
+  "q3c_depth": [
+    {
+      "max_depth": 1,
+      "leaves": 2,
+      "train MAE": 1.2511000756751955,
+      "val MAE": 1.2869739596936904
+    },
+    {
+      "max_depth": 2,
+      "leaves": 4,
+      "train MAE": 1.2100460978911785,
+      "val MAE": 1.2429423059865015
+    },
+    {
+      "max_depth": 3,
+      "leaves": 8,
+      "train MAE": 1.1703702451614038,
+      "val MAE": 1.159262396295381
+    },
+    {
+      "max_depth": 4,
+      "leaves": 16,
+      "train MAE": 1.1330363143678837,
+      "val MAE": 1.1539290857467777
+    },
+    {
+      "max_depth": 6,
+      "leaves": 55,
+      "train MAE": 1.0788419145306913,
+      "val MAE": 1.090761339835322
+    },
+    {
+      "max_depth": 8,
+      "leaves": 154,
+      "train MAE": 1.011710144857271,
+      "val MAE": 1.0500630628364345
+    },
+    {
+      "max_depth": 10,
+      "leaves": 346,
+      "train MAE": 0.9492768081965104,
+      "val MAE": 1.04160724306788
+    },
+    {
+      "max_depth": 12,
+      "leaves": 583,
+      "train MAE": 0.8898949074632816,
+      "val MAE": 1.0376323718740386
+    },
+    {
+      "max_depth": 16,
+      "leaves": 1341,
+      "train MAE": 0.7688881618839649,
+      "val MAE": 1.0489723677075928
+    },
+    {
+      "max_depth": 20,
+      "leaves": 2197,
+      "train MAE": 0.6670181815437394,
+      "val MAE": 1.0323457235877993
+    },
+    {
+      "max_depth": 25,
+      "leaves": 3339,
+      "train MAE": 0.5541409423367001,
+      "val MAE": 1.0461525362952058
+    },
+    {
+      "max_depth": 30,
+      "leaves": 4351,
+      "train MAE": 0.47169870049170487,
+      "val MAE": 1.0501609069435367
+    },
+    {
+      "max_depth": 40,
+      "leaves": 5723,
+      "train MAE": 0.3628916802935734,
+      "val MAE": 1.0433225558424744
+    },
+    {
+      "max_depth": "full",
+      "leaves": 10140,
+      "train MAE": 0.00712779761905174,
+      "val MAE": 1.1337083333333375
+    }
+  ],
+  "q3c_features": [
+    {
+      "tfidf max_features": 10,
+      "tfidf terms used": 10,
+      "p (all columns)": 146,
+      "OLS train MAE": 1.0845532643014073,
+      "OLS val MAE": 1.138129277944185,
+      "Ridge train MAE": 1.0851023991205242,
+      "Ridge val MAE": 1.137187020827443
+    },
+    {
+      "tfidf max_features": 30,
+      "tfidf terms used": 30,
+      "p (all columns)": 166,
+      "OLS train MAE": 1.0747334521613705,
+      "OLS val MAE": 1.1433517886487379,
+      "Ridge train MAE": 1.0753124528022426,
+      "Ridge val MAE": 1.1421843907676055
+    },
+    {
+      "tfidf max_features": 100,
+      "tfidf terms used": 100,
+      "p (all columns)": 236,
+      "OLS train MAE": 1.039951875912807,
+      "OLS val MAE": 1.109070193221767,
+      "Ridge train MAE": 1.0415754948016265,
+      "Ridge val MAE": 1.1071431810704995
+    },
+    {
+      "tfidf max_features": 300,
+      "tfidf terms used": 300,
+      "p (all columns)": 436,
+      "OLS train MAE": 0.9772468987779216,
+      "OLS val MAE": 1.0013324433499455,
+      "Ridge train MAE": 0.9812735380890346,
+      "Ridge val MAE": 1.0054426257942715
+    },
+    {
+      "tfidf max_features": 1000,
+      "tfidf terms used": 1000,
+      "p (all columns)": 1136,
+      "OLS train MAE": 0.8790753830318753,
+      "OLS val MAE": 0.9280206878754895,
+      "Ridge train MAE": 0.8944066165850122,
+      "Ridge val MAE": 0.9291023407388135
+    },
+    {
+      "tfidf max_features": 3000,
+      "tfidf terms used": 3000,
+      "p (all columns)": 3136,
+      "OLS train MAE": 0.7852109370638672,
+      "OLS val MAE": 1.0009458520260364,
+      "Ridge train MAE": 0.8288916422259572,
+      "Ridge val MAE": 0.9328080669529785
+    },
+    {
+      "tfidf max_features": 10000,
+      "tfidf terms used": 10000,
+      "p (all columns)": 10136,
+      "OLS train MAE": 0.5728138629785939,
+      "OLS val MAE": 1.5048711007745168,
+      "Ridge train MAE": 0.7660037487285835,
+      "Ridge val MAE": 0.9333154310610632
+    },
+    {
+      "tfidf max_features": 20000,
+      "tfidf terms used": 20000,
+      "p (all columns)": 20136,
+      "OLS train MAE": 0.22380272996779588,
+      "OLS val MAE": 2.5334074943418856,
+      "Ridge train MAE": 0.7406744365966246,
+      "Ridge val MAE": 0.931015831451144
+    },
+    {
+      "tfidf max_features": 40000,
+      "tfidf terms used": 28366,
+      "p (all columns)": 28502,
+      "OLS train MAE": 0.04802214466029183,
+      "OLS val MAE": 3.9787224097297003,
+      "Ridge train MAE": 0.7306206750314618,
+      "Ridge val MAE": 0.9300108699866444
+    }
+  ],
+  "q3d_sparsity": {
+    "Ridge nonzero": 20136,
+    "Lasso nonzero": 404,
+    "p": 20136,
+    "Ridge alpha": 3.1622776601683795,
+    "Lasso alpha": 0.00031622776601683794,
+    "Ridge |coef| < 0.01": 727
+  },
+  "q3d_duplicate_feature": "escalation",
+  "q3d_lasso_top": {
+    "escalation": {
+      "Ridge": 3.0414,
+      "Lasso": 8.5841
+    },
+    "system execution": {
+      "Ridge": -2.1013,
+      "Lasso": -7.7497
+    },
+    "escalate": {
+      "Ridge": 2.3192,
+      "Lasso": 5.7883
+    },
+    "local": {
+      "Ridge": -2.4458,
+      "Lasso": -4.6529
+    },
+    "execute": {
+      "Ridge": 2.5896,
+      "Lasso": 4.625
+    },
+    "corruption": {
+      "Ridge": 1.8082,
+      "Lasso": 4.439
+    },
+    "sandbox": {
+      "Ridge": 2.2162,
+      "Lasso": 4.2816
+    },
+    "race": {
+      "Ridge": -1.8313,
+      "Lasso": -4.0473
+    },
+    "critical": {
+      "Ridge": 2.0912,
+      "Lasso": 4.0203
+    },
+    "prototype": {
+      "Ridge": 1.3469,
+      "Lasso": 3.965
+    },
+    "exploit heap": {
+      "Ridge": 1.1844,
+      "Lasso": 3.9229
+    },
+    "injection": {
+      "Ridge": 1.8578,
+      "Lasso": 3.8309
+    },
+    "overflow": {
+      "Ridge": 1.7473,
+      "Lasso": 3.8183
+    },
+    "was addressed": {
+      "Ridge": -0.4659,
+      "Lasso": -3.7803
+    },
+    "gain": {
+      "Ridge": 1.6165,
+      "Lasso": 3.767
+    }
+  },
+  "q3d_top_pairs_contained_in_top200": 70,
+  "q3d_lasso_nonzero_by_type": {
+    "txt__": 317,
+    "cwe__": 73,
+    "num__": 14
+  },
+  "q3e": {
+    "model": "Random forest",
+    "MAE": 0.9064926916847396,
+    "RMSE": 1.2057259396449045,
+    "R2": 0.49216942230817906,
+    "share |res| > 2": 0.10083333333333333,
+    "pred range": [
+      3.722499999999991,
+      9.654999999999967
+    ],
+    "pred sd": 1.2009286797737408,
+    "actual sd": 1.69195645128814,
+    "val human MAE (NVD vs CNA, same rows)": 1.3232420826623728
+  },
+  "q3e_by_band": {
+    "low <4": {
+      "n": 85,
+      "mean_residual": -3.0417,
+      "MAE": 3.0417
+    },
+    "medium 4-6.9": {
+      "n": 3021,
+      "mean_residual": -0.7993,
+      "MAE": 0.9168
+    },
+    "high 7-8.9": {
+      "n": 2120,
+      "mean_residual": 0.2636,
+      "MAE": 0.6872
+    },
+    "critical >=9": {
+      "n": 774,
+      "mean_residual": 1.232,
+      "MAE": 1.2322
+    }
+  },
+  "q3e_by_cwe": {
+    "CNA CWE missing": {
+      "n": 2229,
+      "MAE": 1.0002
+    },
+    "CNA CWE present": {
+      "n": 3771,
+      "MAE": 0.8511
+    }
+  },
+  "q3d_pairs_abs_r_above_0.9": 401,
+  "q3e_by_template": {
+    "Linux kernel template (absent from TRAIN)": {
+      "n": 1061,
+      "MAE": 1.1613,
+      "mean_residual": -0.7878
+    },
+    "other": {
+      "n": 4939,
+      "MAE": 0.8517,
+      "mean_residual": -0.0658
+    }
+  },
+  "q3e_kernel_train_rows": 0
+}
