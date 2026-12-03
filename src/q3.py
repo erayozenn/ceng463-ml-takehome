@@ -611,7 +611,47 @@ def checks():
     assert not (a & b or a & c or b & c), "CVE in two splits"
     comp = pd.DataFrame(s["q3_compare"]).T
     assert comp["VAL MAE"].idxmin() == s["q3_selected"]
+    if not SMOKE:
+        text_checks(s)
     print("Q3 checks passed. VAL MAE:", comp["VAL MAE"].round(3).to_dict())
+
+
+def text_checks(s):
+    """Numbers that appear only in the report text (report/sections/*), recomputed from outputs and splits."""
+    T = ru.TABLES
+    near = lambda a, b, tol=0.0051: abs(float(a) - b) <= tol  # noqa: E731
+    # validation-optimal alpha on the path vs the CV choice
+    p = pd.read_csv(T / "q3d_paths.csv")
+    r_opt = p[p.model == "Ridge"].loc[lambda x: x["val MAE"].idxmin()]
+    l_opt = p[p.model == "Lasso"].loc[lambda x: x["val MAE"].idxmin()]
+    assert near(r_opt.alpha, 2.15) and near(r_opt["val MAE"], 0.931)
+    assert near(l_opt.alpha * 1e5, 8.48, 0.01) and near(l_opt["val MAE"], 0.925) and l_opt.nonzero == 1981
+    d = load_nvd_splits()
+    tr, va = d["train"], d["val"]
+    assert ((tr.year == 2021).sum(), (tr.year <= 2022).sum()) == (5466, 14150)      # CV training-fold sizes
+    kern = va.description.str.contains("following vulnerability has been resolved", case=False)
+    assert kern.sum() == 1061 and near(kern.mean(), 0.177, 0.0005)
+    csrf = tr.loc[tr.description.str.contains("cross-site request forgery", case=False), Y]
+    assert len(csrf) == 643 and near((csrf == 8.8).mean(), 0.649, 0.0005) and near((csrf == 4.3).mean(), 0.152, 0.0005)
+    dsc = tr.description.str.lower()
+    sqli = dsc.str.contains("sql injection")
+    restr = dsc.str.contains(r"privileged|administrator|high privilege|authenticated|admin ")
+    a, b = tr.loc[sqli & restr, Y], tr.loc[sqli & ~restr, Y]
+    assert sqli.sum() == 1519 and near((sqli & restr).sum() / sqli.sum(), 0.182, 0.0005)
+    assert near(a.mean(), 8.14) and near(b.mean(), 8.75) and near((a < 5).mean(), 0.061, 0.0005)
+    assert (tr[Y] == 9.8).sum() == 3384 and near((tr[Y] == 9.8).mean(), 0.141, 0.0005)
+    big = pd.read_csv(T / "q3e_largest_residuals.csv")
+    assert (big.residual < 0).all() and big.actual.between(2.0, 4.7).all()
+    cna = big.score_cna_reference.dropna()
+    assert len(cna) == 8 and (cna <= 4.3).sum() == 7
+    # numbers quoted from the summary
+    assert s["q3d_pairs_abs_r_above_0.9"] == 401
+    assert s["q3d_lasso_nonzero_by_type"] == {"txt__": 317, "cwe__": 73, "num__": 14}
+    assert s["q3_ols_design"]["rank"] == 635 and s["q3_ols_design"]["columns_incl_intercept"] == 637
+    assert near(s["q3_val_human_disagreement"]["MAE NVD vs CNA"], 1.32) and \
+        s["q3_val_human_disagreement"]["rows"] == 3726
+    assert s["q3_info"]["rows_with_cvss_in_text_masked"] == 188 and s["q3_info"]["rows_after_dedup"] == 98398
+    print("Q3 text checks passed.")
 
 
 STAGES = {"audit": audit, "models": models, "curves": curves, "shrink": shrink, "resid": resid, "checks": checks}
