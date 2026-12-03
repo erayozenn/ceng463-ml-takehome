@@ -297,5 +297,20 @@
     }
   },
   "runtime_main_s": 1548.4,
-  "seed": 463
+  "seed": 463,
+  "q4_macro_f1_without_worms": {
+    "DecisionTree": 0.6051,
+    "RandomForest": 0.6098,
+    "AdaBoost": 0.5458,
+    "GradientBoosting": 0.6032,
+    "HistGB (extra)": 0.6189,
+    "kNN": 0.567
+  },
+  "q4_train_upper_bound": {
+    "macro_f1": 0.8102348447943001,
+    "accuracy": 0.9378151780465922
+  },
+  "q4_generic_train_service_dns_share": 0.7926634768740032,
+  "q4_ada3_share_rounds_train_above_val": 0.5966666666666667,
+  "q4_ada3_max_train_minus_val": 0.025313719192225692
 }

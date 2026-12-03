@@ -3,7 +3,8 @@
 Run from the project root, in this order (the second part reads the first part's output):
     python src/q4.py boost   # AdaBoost + GradientBoosting curves (slow, ~10 min, parallel over configs)
     python src/q4.py main    # DT, RF, comparison, timing, importance, TTL ablation
-    python src/q4.py         # both, in sequence
+    python src/q4.py checks  # report checks from saved outputs only (also run at the end of `main`)
+    python src/q4.py         # all of the above, in sequence
 
 Protocol (same as Q2): fit on TRAIN, score on VALIDATION, select by Macro-F1. The TEST split is never touched.
 Tuning loops fit the tree preprocessor once on TRAIN and reuse the transformed arrays (identical to
@@ -526,6 +527,23 @@ def ttl_ablation(d, params, tree_name, base):
     return tab, pc
 
 
+def checks(d, summ):
+    """Report checks computed from saved outputs (no refitting): Macro-F1 without the 9-flow Worms class, and
+    the highest TRAIN Macro-F1 any classifier can reach when identical feature vectors carry different labels."""
+    pc = pd.read_csv(ROOT / "results" / "tables" / "q4_per_class_f1.csv", index_col=0)
+    summ["q4_macro_f1_without_worms"] = pc.drop(index="Worms").drop(columns="support").mean().round(4).to_dict()
+    tr = d["train"]
+    majority = tr.groupby("grp")[T].agg(lambda s: s.value_counts().index[0])
+    pred = tr["grp"].map(majority)
+    summ["q4_train_upper_bound"] = {"macro_f1": mf1(tr[T], pred), "accuracy": float((pred == tr[T]).mean())}
+    summ["q4_generic_train_service_dns_share"] = float((tr.loc[tr[T] == "Generic", "service"] == "dns").mean())
+    c = pd.read_csv(ROOT / "results" / "tables" / "q4_boost_curves.csv")
+    ada = c[(c.model == "AdaBoost") & (c.base_depth == 3)]
+    summ["q4_ada3_share_rounds_train_above_val"] = float((ada.train_macro_f1 > ada.val_macro_f1).mean())
+    summ["q4_ada3_max_train_minus_val"] = float((ada.train_macro_f1 - ada.val_macro_f1).max())
+    return summ
+
+
 def main(d):
     if not BOOST_JSON.exists():
         sys.exit("run `python src/q4.py boost` first")
@@ -580,4 +598,7 @@ if __name__ == "__main__":
         summary["seed"] = SEED
         save_summary("q4", summary)
         print(cmp.drop(columns="params").round(4).to_string())
+    if part in ("main", "all", "checks"):
+        path = ROOT / "results" / "q4_summary.json"
+        save_summary("q4", checks(data, json.loads(path.read_text(encoding="utf-8"))))
     print(f"done in {time.perf_counter() - t0:.1f} s")
