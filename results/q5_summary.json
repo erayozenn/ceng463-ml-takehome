@@ -497,5 +497,70 @@
     }
   },
   "q3_test_cna_rows": 3674,
-  "q3_test_kernel_share": 0.25666666666666665
+  "q3_test_kernel_share": 0.25666666666666665,
+  "q5_text_checks": {
+    "dt_depth": 12,
+    "dt_leaves": 613,
+    "knn_val_rows_differing_by_threads": 11,
+    "class_share": {
+      "train": {
+        "Normal": 0.4816,
+        "Exploits": 0.1842,
+        "Fuzzers": 0.1499,
+        "Reconnaissance": 0.0698,
+        "Generic": 0.0388,
+        "DoS": 0.0354,
+        "Analysis": 0.0148,
+        "Backdoor": 0.0142,
+        "Shellcode": 0.0101,
+        "Worms": 0.0012
+      },
+      "val": {
+        "Normal": 0.4816,
+        "Exploits": 0.1843,
+        "Fuzzers": 0.15,
+        "Reconnaissance": 0.0698,
+        "Generic": 0.0389,
+        "DoS": 0.0353,
+        "Analysis": 0.0147,
+        "Backdoor": 0.0142,
+        "Shellcode": 0.0101,
+        "Worms": 0.0011
+      },
+      "test": {
+        "Normal": 0.6244,
+        "Exploits": 0.1371,
+        "Fuzzers": 0.0858,
+        "Generic": 0.0629,
+        "Reconnaissance": 0.0422,
+        "DoS": 0.0275,
+        "Shellcode": 0.0068,
+        "Backdoor": 0.0064,
+        "Analysis": 0.0061,
+        "Worms": 0.0008
+      }
+    },
+    "test_rows_in_conflict_groups": 1632,
+    "test_oracle_macro_f1": 0.8438654451219071,
+    "test_oracle_accuracy": 0.976425855513308,
+    "cv_to_test_drop": {
+      "LR": 0.0796,
+      "kNN": 0.051500000000000046,
+      "DecisionTree": 0.08440000000000003,
+      "RandomForest": 0.06920000000000004,
+      "GradientBoosting": 0.07190000000000007
+    },
+    "dt_test_dos_predicted": {
+      "Normal": 44,
+      "Exploits": 647,
+      "Fuzzers": 86,
+      "Reconnaissance": 33,
+      "Generic": 23,
+      "DoS": 287,
+      "Analysis": 146,
+      "Backdoor": 137,
+      "Shellcode": 77,
+      "Worms": 1
+    }
+  }
 }

@@ -8,6 +8,7 @@ Run from the project root, in this order:
     python src/q5.py mcda     # (d) multi-criteria table, weights, sensitivity analysis
     python src/q5.py freeze   # (e) write results/frozen_config.json  -> COMMIT IT before the next step
     python src/q5.py test     # (e) one evaluation of all frozen candidates on TEST (UNSW-NB15 and the Q3 NVD 2025 split)
+    python src/q5.py checks   # numbers used only in the report text (after `test`; diagnostics, changes nothing)
     python src/q5.py          # cv, fit, robust, boot, mcda, freeze (never `test`)
 Set Q5_SMOKE=1 for a quick run on small data (outputs in results/smoke_q5/; `test` is refused in smoke mode).
 
@@ -610,7 +611,42 @@ def test():
     print(tab.round(4).to_string(), pc.round(3).to_string(), rt.round(4).to_string(), sep="\n\n")
 
 
-STAGES = {"cv": cv, "fit": fit, "robust": robust, "boot": boot, "mcda": mcda, "freeze": freeze, "test": test}
+def checks():
+    """Numbers used only in the report text, computed after the single TEST run (diagnostics only: nothing here
+    changes a model or a setting). Needs `test` to have run."""
+    s = load_summary()
+    if "q5_test" not in s:
+        sys.exit("run `python src/q5.py test` first")
+    d = load_unsw_splits()
+    fitted = fitted_models(d)
+    out = {}
+    dt = fitted["DecisionTree"].named_steps["m"]
+    out["dt_depth"], out["dt_leaves"] = int(dt.get_depth()), int(dt.get_n_leaves())
+    # k-NN: one thread (cost table) vs default threads (robustness table) breaks distance ties differently
+    knn, Xva, yva = fitted["kNN"], d["val"][d["feats"]], d["val"][T]
+    p_multi = knn.predict(Xva)
+    with threadpool_limits(limits=1):
+        p_one = knn.predict(Xva)
+    out["knn_val_rows_differing_by_threads"] = int((p_multi != p_one).sum())
+    out["class_share"] = {k: d[k][T].value_counts(normalize=True).round(4).to_dict() for k in ("train", "val", "test")}
+    # ceiling on TEST: every feature-vector group gets its most common TEST label (uses TEST labels: a bound, not a model)
+    te = d["test"]
+    key = pd.util.hash_pandas_object(te[d["feats"]], index=False)
+    nlab = te.groupby(key)[T].transform("nunique")
+    maj = te.groupby(key)[T].agg(lambda v: v.value_counts().index[0])
+    pred = key.map(maj)
+    out["test_rows_in_conflict_groups"] = int((nlab > 1).sum())
+    out["test_oracle_macro_f1"] = mf1(te[T], pred)
+    out["test_oracle_accuracy"] = float((pred == te[T]).mean())
+    out["cv_to_test_drop"] = {n: s["q5_cv"][n]["cv_macro_f1_mean"] - s["q5_test"][n]["test_macro_f1"] for n in CANDIDATES}
+    cm = pd.read_csv(ru.TABLES / "q5_test_confusion_selected.csv", index_col=0)
+    out["dt_test_dos_predicted"] = cm.loc["DoS"].to_dict()
+    save_summary({"q5_text_checks": out})
+    print(json.dumps(out, indent=2, default=float))
+
+
+STAGES = {"cv": cv, "fit": fit, "robust": robust, "boot": boot, "mcda": mcda, "freeze": freeze, "test": test,
+          "checks": checks}
 
 if __name__ == "__main__":
     todo = sys.argv[1:] or ["cv", "fit", "robust", "boot", "mcda", "freeze"]
