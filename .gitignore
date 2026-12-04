@@ -2,6 +2,7 @@
 data/raw/
 data/*.csv
 data/*.parquet
+data/*.joblib
 
 # Python / Jupyter
 __pycache__/

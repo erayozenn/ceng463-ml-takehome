@@ -1,0 +1,6 @@
+,interpretability,why (interpretability),complexity,why (complexity)
+LR,4,10 x 67 coefficients on standardised inputs,4,"log1p + scaling pipeline, small model"
+kNN,3,"neighbours can be shown, no global model",3,scaling + stores all 32k TRAIN flows
+DecisionTree,4,"depth 12, about 600 leaves; every decision is one readable path",5,"no scaling, small tree"
+RandomForest,2,50 unpruned trees,4,"no scaling, large forest object"
+GradientBoosting,2,202 rounds x 10 trees,3,"sequential 2,020 trees, 3 coupled settings"

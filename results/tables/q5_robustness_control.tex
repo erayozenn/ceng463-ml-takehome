@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Control variant: VALIDATION Macro-F1 when the header fields ['sttl', 'stcpb', 'dtcpb'] are noised as well (32 columns).}
+\label{tab:q5_robustness_control}
+\begin{tabular}{lrrrrr}
+\toprule
+ & eps=0 & eps=0.1 & eps=0.25 & eps=0.5 & eps=1 \\
+\midrule
+LR & 0.473 & 0.372 & 0.295 & 0.235 & 0.186 \\
+kNN & 0.511 & 0.507 & 0.488 & 0.447 & 0.387 \\
+DecisionTree & 0.591 & 0.378 & 0.333 & 0.278 & 0.207 \\
+RandomForest & 0.567 & 0.419 & 0.350 & 0.303 & 0.253 \\
+GradientBoosting & 0.561 & 0.371 & 0.303 & 0.234 & 0.181 \\
+\bottomrule
+\end{tabular}
+\end{table}

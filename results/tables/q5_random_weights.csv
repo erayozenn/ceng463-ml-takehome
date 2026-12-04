@@ -1,0 +1,6 @@
+,share of random weight vectors won
+LR,0.0
+kNN,0.2091
+DecisionTree,0.7885
+RandomForest,0.0024
+GradientBoosting,0.0

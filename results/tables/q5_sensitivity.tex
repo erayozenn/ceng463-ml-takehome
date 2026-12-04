@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Sensitivity of the selected model to the weights.}
+\label{tab:q5_sensitivity}
+\begin{tabular}{llr}
+\toprule
+ & winner & margin to 2nd \\
+change &  &  \\
+\midrule
+without performance & kNN & 0.108 \\
+performance x0.8 & DecisionTree & 0.100 \\
+performance x1.2 & DecisionTree & 0.119 \\
+without robustness & DecisionTree & 0.243 \\
+robustness x0.8 & DecisionTree & 0.144 \\
+robustness x1.2 & DecisionTree & 0.080 \\
+without cost & DecisionTree & 0.049 \\
+cost x0.8 & DecisionTree & 0.114 \\
+cost x1.2 & DecisionTree & 0.136 \\
+without interpretability & DecisionTree & 0.059 \\
+interpretability x0.8 & DecisionTree & 0.114 \\
+interpretability x1.2 & DecisionTree & 0.136 \\
+without complexity & DecisionTree & 0.093 \\
+complexity x0.8 & DecisionTree & 0.123 \\
+complexity x1.2 & DecisionTree & 0.128 \\
+rank normalisation instead of min-max & DecisionTree & 0.075 \\
+performance = CV Macro-F1 without Worms & DecisionTree & 0.058 \\
+equal weights & DecisionTree & 0.189 \\
+performance-heavy (0.5/0.2/0.1/0.1/0.1) & DecisionTree & 0.091 \\
+\bottomrule
+\end{tabular}
+\end{table}

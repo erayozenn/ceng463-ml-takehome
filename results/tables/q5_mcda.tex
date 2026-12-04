@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Multi-criteria table. Raw: CV Macro-F1, retained share of Macro-F1 under noise, cost index (0 = cheapest), rubric scores 1-5. Normalised to [0,1] (min-max; rubrics (s-1)/4), weights {'performance': 0.35, 'robustness': 0.25, 'cost': 0.15, 'interpretability': 0.15, 'complexity': 0.1}.}
+\label{tab:q5_mcda}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{7}{r}{raw} & \multicolumn{6}{r}{normalised} \\
+ & performance & robustness & cost & interpretability & complexity & fit\_s & predict\_ms\_per\_1k & performance & robustness & cost & interpretability & complexity & weighted\_total \\
+\midrule
+LR & 0.469 & 0.572 & 0.401 & 4 & 4 & 49.846 & 2.074 & 0.000 & 0.003 & 0.539 & 0.750 & 0.750 & 0.269 \\
+kNN & 0.520 & 0.914 & 0.500 & 3 & 3 & 0.182 & 160.220 & 0.416 & 1.000 & 0.386 & 0.500 & 0.500 & 0.579 \\
+DecisionTree & 0.592 & 0.571 & 0.102 & 4 & 5 & 0.866 & 1.521 & 1.000 & 0.000 & 1.000 & 0.750 & 1.000 & 0.713 \\
+RandomForest & 0.589 & 0.648 & 0.423 & 2 & 4 & 9.449 & 7.000 & 0.977 & 0.226 & 0.506 & 0.250 & 0.750 & 0.587 \\
+GradientBoosting & 0.566 & 0.575 & 0.750 & 2 & 3 & 375.600 & 15.676 & 0.793 & 0.013 & 0.000 & 0.250 & 0.500 & 0.368 \\
+\bottomrule
+\end{tabular}
+\end{table}

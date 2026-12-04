@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Paired cluster bootstrap of Macro-F1 differences (2000 resamples, unit = feature-vector group, 95% percentile intervals). The reference model is the best by mean CV Macro-F1.}
+\label{tab:q5_bootstrap}
+\begin{tabular}{llrrrrrr}
+\toprule
+ &  & observed diff & CI low & CI high & share > 0 & n units (groups) & n rows \\
+predictions & difference &  &  &  &  &  &  \\
+\midrule
+\multirow[t]{4}{*}{OOF (TRAIN, 5-fold)} & DecisionTree - LR & 0.124 & 0.107 & 0.139 & 1.000 & 30313.000 & 32323.000 \\
+ & DecisionTree - kNN & 0.072 & 0.051 & 0.093 & 1.000 & 30313.000 & 32323.000 \\
+ & DecisionTree - RandomForest & 0.003 & -0.014 & 0.022 & 0.636 & 30313.000 & 32323.000 \\
+ & DecisionTree - GradientBoosting & 0.027 & 0.011 & 0.043 & 1.000 & 30313.000 & 32323.000 \\
+\cline{1-8}
+\multirow[t]{4}{*}{VALIDATION (fit on TRAIN)} & DecisionTree - LR & 0.118 & 0.073 & 0.152 & 1.000 & 7578.000 & 8081.000 \\
+ & DecisionTree - kNN & 0.080 & 0.034 & 0.114 & 1.000 & 7578.000 & 8081.000 \\
+ & DecisionTree - RandomForest & 0.024 & -0.010 & 0.062 & 0.884 & 7578.000 & 8081.000 \\
+ & DecisionTree - GradientBoosting & 0.030 & -0.030 & 0.078 & 0.850 & 7578.000 & 8081.000 \\
+\cline{1-8}
+\bottomrule
+\end{tabular}
+\end{table}

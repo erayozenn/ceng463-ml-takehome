@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Candidates refitted on TRAIN with one thread (warm-up on 2,000 rows first); inference = median of 3 predictions of VALIDATION; size = pickled pipeline.}
+\label{tab:q5_cost}
+\begin{tabular}{lrrrrr}
+\toprule
+ & fit\_s & predict\_ms\_per\_1k & val\_macro\_f1 & val\_accuracy & model\_size\_mb \\
+model &  &  &  &  &  \\
+\midrule
+LR & 49.846 & 2.073 & 0.473 & 0.703 & 0.014 \\
+kNN & 0.182 & 160.220 & 0.510 & 0.784 & 17.592 \\
+DecisionTree & 0.866 & 1.521 & 0.591 & 0.794 & 0.183 \\
+RandomForest & 9.449 & 7.000 & 0.567 & 0.817 & 39.614 \\
+GradientBoosting & 375.600 & 15.676 & 0.561 & 0.811 & 2.785 \\
+\bottomrule
+\end{tabular}
+\end{table}

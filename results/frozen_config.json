@@ -1,0 +1,131 @@
+{
+  "frozen_at": "2026-12-04T18:13:56",
+  "git_head_before_freeze": "f20ac5255fb935d992dd2163818c13aafe046dfd",
+  "classification": {
+    "dataset": "UNSW-NB15 attack_cat (10 classes)",
+    "refit_set": "TRAIN only (32,323 flows), seed 463",
+    "candidates": {
+      "LR": {
+        "C": 1000,
+        "class_weight": "balanced"
+      },
+      "kNN": {
+        "n_neighbors": 5,
+        "weights": "distance"
+      },
+      "DecisionTree": {
+        "criterion": "entropy",
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "ccp_alpha": 0.0001
+      },
+      "RandomForest": {
+        "n_estimators": 50,
+        "max_depth": null,
+        "max_features": 0.6
+      },
+      "GradientBoosting": {
+        "learning_rate": 0.3,
+        "n_estimators": 202,
+        "base_depth": 3
+      }
+    },
+    "preprocessing": {
+      "LR": "preprocess.scaled (one-hot min_frequency 20; median, log1p, StandardScaler)",
+      "kNN": "preprocess.scaled",
+      "trees": "preprocess.tree (one-hot; median impute)"
+    },
+    "selection_rule": "weighted sum of normalised criteria, weights {'performance': 0.35, 'robustness': 0.25, 'cost': 0.15, 'interpretability': 0.15, 'complexity': 0.1}; tie-break: higher mean CV Macro-F1, then fewer training seconds",
+    "criteria": {
+      "performance": "mean Macro-F1 over 5-fold StratifiedGroupKFold on TRAIN (seed 463), min-max normalised",
+      "robustness": "mean F1(eps)/F1(0) over eps in {0.1, 0.25, 0.5, 1.0} for x' = x*exp(eps*z) on VALIDATION numeric columns with > 5 distinct values, excluding header fields ['sttl', 'stcpb', 'dtcpb']",
+      "cost": "mean of min-max normalised log10 training seconds and log10 inference ms per 1k flows (one thread)",
+      "interpretability": {
+        "scores": {
+          "LR": 4,
+          "kNN": 3,
+          "DecisionTree": 4,
+          "RandomForest": 2,
+          "GradientBoosting": 2
+        },
+        "rubric": {
+          "5": "whole model readable by a person (short rule list or a few coefficients)",
+          "4": "global structure inspectable: one tree whose paths can be read, or one coefficient per feature and class",
+          "3": "no global model, but each prediction has a natural explanation (the nearest training flows)",
+          "2": "many trees; only post-hoc explanations (feature importance)",
+          "1": "no native explanation"
+        }
+      },
+      "complexity": {
+        "scores": {
+          "LR": 4,
+          "kNN": 3,
+          "DecisionTree": 5,
+          "RandomForest": 4,
+          "GradientBoosting": 3
+        },
+        "rubric": {
+          "5": "no feature scaling, one small model object, few coupled settings",
+          "4": "needs scaling or a large model object, but trains in one simple step",
+          "3": "needs the whole training set at prediction time, or sequential training with coupled settings",
+          "2": "several coupled stages or custom code to deploy",
+          "1": "research prototype"
+        }
+      }
+    },
+    "mcda_totals": {
+      "LR": 0.269,
+      "kNN": 0.5786,
+      "DecisionTree": 0.7125,
+      "RandomForest": 0.587,
+      "GradientBoosting": 0.3685
+    },
+    "selected_model": "DecisionTree",
+    "test_metrics": [
+      "Macro-F1 (labels = all 10 classes, zero_division=0)",
+      "accuracy",
+      "balanced accuracy",
+      "per-class F1"
+    ]
+  },
+  "regression_q3": {
+    "dataset": "NVD CVSS v3.1 Primary, TEST = 2025 (6,000 CVEs)",
+    "refit_set": "TRAIN 2021-2023 (24,000)",
+    "candidates": {
+      "Dummy (mean)": {},
+      "OLS (reduced)": {},
+      "Ridge": {
+        "model__alpha": 3.1622776601683795
+      },
+      "Lasso": {
+        "model__alpha": 0.00031622776601683794
+      },
+      "Decision tree": {
+        "model__max_depth": 32,
+        "model__min_samples_leaf": 50
+      },
+      "Random forest": {
+        "model__max_features": 0.05,
+        "model__min_samples_leaf": 1
+      }
+    },
+    "tfidf_max_features": 20000,
+    "ols_terms": 500,
+    "selected_model": "Random forest",
+    "selection_rule": "lowest VALIDATION MAE",
+    "test_metrics": [
+      "MAE",
+      "RMSE",
+      "R2 (predictions clipped to [0, 10])"
+    ]
+  },
+  "split_files_sha256": {
+    "nvd_test_ids.csv": "b820dfce14e78c3e2e3b1a33aab8b3dee31817e08da7966a677d8e3a06570b17",
+    "nvd_train_ids.csv": "5cfd112f41491e0aa1fa1aa5b05c0037cb5d3a69f75d5db27b9f5b618ed300b8",
+    "nvd_val_ids.csv": "19a2650cd0079edc6209edabdea8c64310e4344bd7a9bfdef3212472fe6a147e",
+    "unsw_test_ids.csv": "6deeeb8338f57273085afac87ecc2df5813494f298589347fa453c79fc285554",
+    "unsw_train_ids.csv": "b813358c8197a8b750139cb65a3bed1d66fd166610bdd9f666dec10f6d8ca668",
+    "unsw_val_ids.csv": "7916aea74870b45e0a014e66ee5c812d94e4af9fe5871d08a8d61a973698d21d"
+  },
+  "rule": "TEST is evaluated once, after this file is committed; no setting is changed afterwards."
+}
