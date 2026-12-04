@@ -407,5 +407,95 @@
       "eps=0.5": 0.234,
       "eps=1": 0.181
     }
-  }
+  },
+  "q5_test": {
+    "LR": {
+      "test_macro_f1": 0.3889,
+      "test_accuracy": 0.5999,
+      "test_balanced_accuracy": 0.6033,
+      "val_macro_f1": 0.473,
+      "cv_macro_f1": 0.4685
+    },
+    "kNN": {
+      "test_macro_f1": 0.4682,
+      "test_accuracy": 0.7244,
+      "test_balanced_accuracy": 0.5192,
+      "val_macro_f1": 0.5103,
+      "cv_macro_f1": 0.5197
+    },
+    "DecisionTree": {
+      "test_macro_f1": 0.5071,
+      "test_accuracy": 0.7222,
+      "test_balanced_accuracy": 0.5833,
+      "val_macro_f1": 0.5907,
+      "cv_macro_f1": 0.5915
+    },
+    "RandomForest": {
+      "test_macro_f1": 0.5195,
+      "test_accuracy": 0.7549,
+      "test_balanced_accuracy": 0.5656,
+      "val_macro_f1": 0.567,
+      "cv_macro_f1": 0.5887
+    },
+    "GradientBoosting": {
+      "test_macro_f1": 0.4942,
+      "test_accuracy": 0.7664,
+      "test_balanced_accuracy": 0.5294,
+      "val_macro_f1": 0.5611,
+      "cv_macro_f1": 0.5661
+    }
+  },
+  "q5_test_frozen_commit": "ebd899eb6e9f7ede049177105f019054bac8dbed",
+  "q5_test_frozen_sha256": "3c980bb2e21c28676810d53d17a6c5219cd1547353341fe2e83d09eabc0b27a0",
+  "q5_test_class_counts": {
+    "Normal": 33666,
+    "Exploits": 7391,
+    "Fuzzers": 4625,
+    "Generic": 3393,
+    "Reconnaissance": 2277,
+    "DoS": 1481,
+    "Shellcode": 365,
+    "Backdoor": 345,
+    "Analysis": 328,
+    "Worms": 44
+  },
+  "q3_test": {
+    "Dummy (mean)": {
+      "test MAE": 1.6026,
+      "test RMSE": 1.8129,
+      "test R2": -0.001
+    },
+    "OLS (reduced)": {
+      "test MAE": 1.0231,
+      "test RMSE": 1.2778,
+      "test R2": 0.5028
+    },
+    "Ridge": {
+      "test MAE": 1.0335,
+      "test RMSE": 1.2668,
+      "test R2": 0.5113
+    },
+    "Lasso": {
+      "test MAE": 1.056,
+      "test RMSE": 1.2971,
+      "test R2": 0.4876
+    },
+    "Decision tree": {
+      "test MAE": 1.0779,
+      "test RMSE": 1.3654,
+      "test R2": 0.4322
+    },
+    "Random forest": {
+      "test MAE": 1.0148,
+      "test RMSE": 1.26,
+      "test R2": 0.5165
+    },
+    "CNA score vs NVD (reference)": {
+      "test MAE": 1.8752,
+      "test RMSE": NaN,
+      "test R2": NaN
+    }
+  },
+  "q3_test_cna_rows": 3674,
+  "q3_test_kernel_share": 0.25666666666666665
 }

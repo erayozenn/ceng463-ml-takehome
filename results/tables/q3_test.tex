@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Single TEST evaluation of the frozen Q3 regression models (NVD 2025, 6,000 CVEs).}
+\label{tab:q3_test}
+\begin{tabular}{lrrr}
+\toprule
+ & test MAE & test RMSE & test R2 \\
+model &  &  &  \\
+\midrule
+Dummy (mean) & 1.603 & 1.813 & -0.001 \\
+OLS (reduced) & 1.023 & 1.278 & 0.503 \\
+Ridge & 1.033 & 1.267 & 0.511 \\
+Lasso & 1.056 & 1.297 & 0.488 \\
+Decision tree & 1.078 & 1.365 & 0.432 \\
+Random forest & 1.015 & 1.260 & 0.517 \\
+CNA score vs NVD (reference) & 1.875 & NaN & NaN \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,33 @@
+
+===== Q5 test  =====
+                  test_macro_f1  test_accuracy  test_balanced_accuracy  val_macro_f1  cv_macro_f1 selected
+model                                                                                                     
+LR                       0.3889         0.5999                  0.6033        0.4730       0.4685         
+kNN                      0.4682         0.7244                  0.5192        0.5103       0.5197         
+DecisionTree             0.5071         0.7222                  0.5833        0.5907       0.5915      yes
+RandomForest             0.5195         0.7549                  0.5656        0.5670       0.5887         
+GradientBoosting         0.4942         0.7664                  0.5294        0.5611       0.5661         
+
+                support     LR    kNN  DecisionTree  RandomForest  GradientBoosting
+Normal            33666  0.738  0.837         0.836         0.856             0.861
+Exploits           7391  0.649  0.759         0.751         0.775             0.775
+Fuzzers            4625  0.380  0.368         0.344         0.389             0.442
+Reconnaissance     2277  0.537  0.638         0.829         0.835             0.844
+Generic            3393  0.880  0.856         0.901         0.907             0.893
+DoS                1481  0.205  0.238         0.250         0.313             0.195
+Analysis            328  0.128  0.203         0.215         0.117             0.015
+Backdoor            345  0.144  0.249         0.248         0.301             0.264
+Shellcode           365  0.185  0.367         0.291         0.386             0.527
+Worms                44  0.043  0.167         0.406         0.316             0.127
+
+                              test MAE  test RMSE  test R2
+model                                                     
+Dummy (mean)                    1.6026     1.8129  -0.0010
+OLS (reduced)                   1.0231     1.2778   0.5028
+Ridge                           1.0335     1.2668   0.5113
+Lasso                           1.0560     1.2971   0.4876
+Decision tree                   1.0779     1.3654   0.4322
+Random forest                   1.0148     1.2600   0.5165
+CNA score vs NVD (reference)    1.8752        NaN      NaN
+----- test done in 144s
+exit=0

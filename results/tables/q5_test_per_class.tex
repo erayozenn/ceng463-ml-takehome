@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering\small
+\caption{TEST per-class F1 of the frozen candidates.}
+\label{tab:q5_test_per_class}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & support & LR & kNN & DecisionTree & RandomForest & GradientBoosting \\
+\midrule
+Normal & 33666 & 0.738 & 0.837 & 0.836 & 0.856 & 0.861 \\
+Exploits & 7391 & 0.649 & 0.759 & 0.751 & 0.775 & 0.775 \\
+Fuzzers & 4625 & 0.380 & 0.368 & 0.344 & 0.389 & 0.442 \\
+Reconnaissance & 2277 & 0.537 & 0.638 & 0.829 & 0.835 & 0.844 \\
+Generic & 3393 & 0.880 & 0.856 & 0.901 & 0.907 & 0.893 \\
+DoS & 1481 & 0.205 & 0.238 & 0.250 & 0.313 & 0.195 \\
+Analysis & 328 & 0.128 & 0.203 & 0.215 & 0.117 & 0.015 \\
+Backdoor & 345 & 0.144 & 0.249 & 0.248 & 0.301 & 0.264 \\
+Shellcode & 365 & 0.185 & 0.367 & 0.291 & 0.386 & 0.527 \\
+Worms & 44 & 0.043 & 0.167 & 0.406 & 0.316 & 0.127 \\
+\bottomrule
+\end{tabular}
+\end{table}

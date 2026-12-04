@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Single TEST evaluation of the frozen candidates (UNSW-NB15, 53,915 flows).}
+\label{tab:q5_test}
+\begin{tabular}{lrrrrrl}
+\toprule
+ & test\_macro\_f1 & test\_accuracy & test\_balanced\_accuracy & val\_macro\_f1 & cv\_macro\_f1 & selected \\
+model &  &  &  &  &  &  \\
+\midrule
+LR & 0.389 & 0.600 & 0.603 & 0.473 & 0.469 &  \\
+kNN & 0.468 & 0.724 & 0.519 & 0.510 & 0.520 &  \\
+DecisionTree & 0.507 & 0.722 & 0.583 & 0.591 & 0.592 & yes \\
+RandomForest & 0.519 & 0.755 & 0.566 & 0.567 & 0.589 &  \\
+GradientBoosting & 0.494 & 0.766 & 0.529 & 0.561 & 0.566 &  \\
+\bottomrule
+\end{tabular}
+\end{table}
