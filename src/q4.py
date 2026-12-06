@@ -34,7 +34,7 @@ from threadpoolctl import threadpool_limits  # noqa: E402
 import preprocess as pp  # noqa: E402
 from config import CLASS_ORDER, ROOT, SEED, UNSW_TARGET  # noqa: E402
 from data import load_unsw_splits  # noqa: E402
-from report_utils import PALETTE, TEXT, TEXT2, plt, save_fig, save_summary, save_table  # noqa: E402
+from report_utils import DISPLAY, FIG_W, PALETTE, SMALL, TEXT, TEXT2, plt, save_fig, save_summary, save_table  # noqa: E402
 
 warnings.filterwarnings("ignore", category=UserWarning, message=".*infrequent.*")
 T = UNSW_TARGET
@@ -145,49 +145,54 @@ def tune_dt(ytr, yva, Atr, Ava):
 
 
 def plot_dt(tab, best):
+    """2 x 2 panels at text width; TRAIN dashed, VALIDATION solid."""
     bd = "None" if best["max_depth"] is None else best["max_depth"]
-    fig, axes = plt.subplots(1, 4, figsize=(14, 3.2), sharey=True)
     depth_x = lambda s: s.max_depth.map(lambda v: 30 if v == "None" else int(v))  # noqa: E731
-    for i, c in enumerate(DT_GRID["criterion"]):
-        s = tab[tab.criterion == c].groupby("max_depth", sort=False).val_macro_f1.max().reset_index()
-        axes[0].plot(depth_x(s), s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[i], label=c)
-    axes[0].set_title("Criterion (best over other params)", loc="left", fontsize=10)
-    axes[0].set_xlabel("max_depth (30 = unlimited)")
-    sel = tab[(tab.criterion == best["criterion"])]
-    cur = [("max_depth", sel[(sel.min_samples_leaf == best["min_samples_leaf"]) & (sel.ccp_alpha == best["ccp_alpha"])],
-            "max_depth (30 = unlimited)"),
-           ("min_samples_leaf", sel[(sel.max_depth == bd) & (sel.ccp_alpha == best["ccp_alpha"])], "min_samples_leaf"),
-           ("ccp_alpha", sel[(sel.max_depth == bd) & (sel.min_samples_leaf == best["min_samples_leaf"])],
-            "ccp_alpha (0 plotted at 1e-5)")]
-    for ax, (k, s, xl) in zip(axes[1:], cur):
-        x = depth_x(s) if k == "max_depth" else (s[k].replace(0.0, 1e-5) if k == "ccp_alpha" else s[k])
-        ax.plot(x, s.train_macro_f1, marker="o", ms=4, lw=1.5, ls="--", color=PALETTE[1], label="TRAIN")
-        ax.plot(x, s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[0], label="VALIDATION")
-        if k != "max_depth":
-            ax.set_xscale("log")
-        ax.set_xlabel(xl)
-        ax.set_title(f"{k} (others at selected)", loc="left", fontsize=10)
-    axes[0].set_ylabel("Macro-F1")
-    for ax in axes:
-        ax.legend(fontsize=7.5, loc="lower right")
-    save_fig(fig, "q4_dt_tuning")
+    with plt.rc_context(SMALL):
+        fig, axes = plt.subplots(2, 2, figsize=(FIG_W, 4.3), sharey=True)
+        axes = axes.ravel()
+        for i, c in enumerate(DT_GRID["criterion"]):
+            s = tab[tab.criterion == c].groupby("max_depth", sort=False).val_macro_f1.max().reset_index()
+            axes[0].plot(depth_x(s), s.val_macro_f1, marker="o", ms=3, lw=1.2, color=PALETTE[i], label=c)
+        axes[0].set_title("Criterion (best over the other settings)", loc="left")
+        axes[0].set_xlabel("max_depth (30 = unlimited)")
+        sel = tab[(tab.criterion == best["criterion"])]
+        cur = [("max_depth", sel[(sel.min_samples_leaf == best["min_samples_leaf"]) & (sel.ccp_alpha == best["ccp_alpha"])],
+                "max_depth (30 = unlimited)"),
+               ("min_samples_leaf", sel[(sel.max_depth == bd) & (sel.ccp_alpha == best["ccp_alpha"])], "min_samples_leaf"),
+               ("ccp_alpha", sel[(sel.max_depth == bd) & (sel.min_samples_leaf == best["min_samples_leaf"])],
+                "ccp_alpha (0 plotted at 1e-5)")]
+        for ax, (k, s, xl) in zip(axes[1:], cur):
+            x = depth_x(s) if k == "max_depth" else (s[k].replace(0.0, 1e-5) if k == "ccp_alpha" else s[k])
+            ax.plot(x, s.train_macro_f1, marker="o", ms=2.5, lw=1, ls="--", color=TEXT2, label="TRAIN")
+            ax.plot(x, s.val_macro_f1, marker="o", ms=3, lw=1.2, color=PALETTE[0], label="VALIDATION")
+            if k != "max_depth":
+                ax.set_xscale("log")
+            ax.set_xlabel(xl)
+            ax.set_title(f"{k} (others at selected)", loc="left")
+        for ax in (axes[0], axes[2]):
+            ax.set_ylabel("Macro-F1")
+        for ax in axes:
+            ax.legend(loc="lower right")
+        fig.tight_layout()
+        save_fig(fig, "q4_dt_tuning")
 
 
 def small_tree(ytr, yva, Atr, Ava, names, criterion):
     """Depth-3 tree for visualisation; every root-to-leaf path is written out for interpretation."""
     est = DecisionTreeClassifier(max_depth=3, criterion=criterion, random_state=SEED).fit(Atr, ytr)
     t, classes, rows = est.tree_, list(est.classes_), []
-    fig, ax = plt.subplots(figsize=(15, 6))
+    fig, ax = plt.subplots(figsize=(FIG_W, 3.0))
     anns = plot_tree(est, feature_names=[n.split("__", 1)[1] for n in names], class_names=classes, node_ids=True,
-                     filled=False, impurity=False, rounded=True, fontsize=8, ax=ax)
+                     filled=False, impurity=False, rounded=True, fontsize=6, ax=ax)
     for a in anns:   # replace the 10-number class-count vector by the majority class and its share
         txt = a.get_text()
         if "node #" not in txt:      # the "True"/"False" edge labels
             continue
         node = int(txt.split("node #", 1)[1].split("\n", 1)[0])
         counts = t.value[node][0]
-        split = txt.split("\n")[1] if t.children_left[node] != -1 else "leaf"
-        a.set_text(f"{split}\nn = {t.n_node_samples[node]:,}\n{classes[int(np.argmax(counts))]} "
+        head = txt.split("\n")[1] + "\n" if t.children_left[node] != -1 else ""
+        a.set_text(f"{head}n = {t.n_node_samples[node]:,}\n{classes[int(np.argmax(counts))]} "
                    f"{counts.max() / counts.sum():.0%}")
     save_fig(fig, "q4_small_tree")
     va_leaf = est.apply(Ava)
@@ -275,46 +280,36 @@ def tree_correlation(ytr, yva, Atr, Ava, best):
     return tab
 
 
-def plot_rf(tab, best, corr):
+def plot_rf(tab, best, corr=None):
+    """Three panels at text width with a shared y-axis; the diversity numbers are in tab:q4_tree_corr."""
     bd = "None" if best["max_depth"] is None else best["max_depth"]
     bm = str(best["max_features"])
-    fig, axes = plt.subplots(1, 4, figsize=(14, 3.2))
-    s = tab[(tab.max_depth == bd) & (tab.max_features == bm)]
-    axes[0].plot(s.n_estimators, s.train_macro_f1, marker="o", ms=4, ls="--", lw=1.5, color=PALETTE[1], label="TRAIN")
-    axes[0].plot(s.n_estimators, s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[0], label="VALIDATION")
-    axes[0].set_xscale("log")
-    axes[0].set_xticks(RF_NS, [str(n) for n in RF_NS])
-    axes[0].set_xlabel("n_estimators")
-    s = tab[(tab.n_estimators == best["n_estimators"]) & (tab.max_features == bm)]
-    x = s.max_depth.map(lambda v: 30 if v == "None" else int(v))
-    axes[1].plot(x, s.train_macro_f1, marker="o", ms=4, ls="--", lw=1.5, color=PALETTE[1], label="TRAIN")
-    axes[1].plot(x, s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[0], label="VALIDATION")
-    axes[1].set_xlabel("max_depth (30 = unlimited)")
-    s = tab[(tab.n_estimators == best["n_estimators"]) & (tab.max_depth == bd)]
-    axes[2].plot(s.max_features, s.train_macro_f1, marker="o", ms=4, ls="--", lw=1.5, color=PALETTE[1], label="TRAIN")
-    axes[2].plot(s.max_features, s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[0], label="VALIDATION")
-    axes[2].set_xlabel("max_features")
-    for ax, t in zip(axes[:3], ["n_estimators", "max_depth", "max_features"]):
-        ax.set_title(f"{t} (others at selected)", loc="left", fontsize=10)
-        ax.set_ylabel("Macro-F1")
-        ax.legend(fontsize=7.5, loc="center right")
-    ax = axes[3]
-    ax.plot(corr.index, corr.mean_pairwise_corr_correctness, marker="o", ms=5, lw=2, color=PALETTE[2],
-            label="tree-tree correlation")
-    ax.set_xlabel("max_features (1.0 = bagging)")
-    ax.set_ylabel("mean pairwise correlation", color=TEXT2)
-    ax2 = ax.twinx()
-    ax2.plot(corr.index, corr.forest_val_macro_f1, marker="s", ms=5, lw=2, color=PALETTE[0], label="forest")
-    ax2.plot(corr.index, corr.mean_single_tree_val_macro_f1, marker="^", ms=5, lw=1.5, ls=":", color=PALETTE[3],
-             label="single tree (mean)")
-    ax2.set_ylabel("VALIDATION Macro-F1", color=TEXT2)
-    ax2.spines["right"].set_visible(True)
-    ax2.grid(False)
-    h = ax.get_legend_handles_labels()[0] + ax2.get_legend_handles_labels()[0]
-    ax.legend(h, [x.get_label() for x in h], fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
-    ax.set_title("Diversity vs. randomised features", loc="left", fontsize=10)
-    fig.tight_layout()
-    save_fig(fig, "q4_rf")
+    with plt.rc_context(SMALL):
+        fig, axes = plt.subplots(1, 3, figsize=(FIG_W, 2.4), sharey=True)
+        tr = dict(marker="o", ms=2.5, ls="--", lw=1, color=TEXT2, label="TRAIN")
+        va = dict(marker="o", ms=3, lw=1.2, color=PALETTE[0], label="VALIDATION")
+        s = tab[(tab.max_depth == bd) & (tab.max_features == bm)]
+        axes[0].plot(s.n_estimators, s.train_macro_f1, **tr)
+        axes[0].plot(s.n_estimators, s.val_macro_f1, **va)
+        axes[0].set_xscale("log")
+        axes[0].set_xticks(RF_NS, [str(n) for n in RF_NS])
+        axes[0].minorticks_off()
+        axes[0].set_xlabel("n_estimators")
+        s = tab[(tab.n_estimators == best["n_estimators"]) & (tab.max_features == bm)]
+        x = s.max_depth.map(lambda v: 30 if v == "None" else int(v))
+        axes[1].plot(x, s.train_macro_f1, **tr)
+        axes[1].plot(x, s.val_macro_f1, **va)
+        axes[1].set_xlabel("max_depth (30 = unlimited)")
+        s = tab[(tab.n_estimators == best["n_estimators"]) & (tab.max_depth == bd)]
+        axes[2].plot(s.max_features, s.train_macro_f1, **tr)
+        axes[2].plot(s.max_features, s.val_macro_f1, **va)
+        axes[2].set_xlabel("max_features")
+        axes[0].set_ylabel("Macro-F1")
+        for ax, t in zip(axes, ["n_estimators", "max_depth", "max_features"]):
+            ax.set_title(f"{t} (others at selected)", loc="left")
+        axes[2].legend(loc="center right")
+        fig.tight_layout()
+        save_fig(fig, "q4_rf")
 
 
 # ------------------------------------------------------------------ (e) comparison, timing, importance
@@ -472,21 +467,22 @@ def importance(d, fitted, params):
 
 
 def plot_importance(res):
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
-    for ax, (name, df) in zip(axes, res.items()):
-        top = df.sort_values("perm_mean", ascending=False).head(15).iloc[::-1]
-        y = np.arange(len(top))
-        bi = top.builtin / df.builtin.max()
-        pm = top.perm_mean / df.perm_mean.max()
-        ax.barh(y + 0.2, bi, height=0.38, color=PALETTE[1], label="built-in (MDI, TRAIN)")
-        ax.barh(y - 0.2, pm, height=0.38, color=PALETTE[0], label="permutation (VALIDATION)")
-        ax.set_yticks(y, top.index, fontsize=8)
-        ax.set_xlabel("importance, scaled to the model's largest value")
-        ax.set_title(name, loc="left", fontsize=10)
-        ax.grid(axis="y", visible=False)
-        ax.legend(fontsize=7.5, loc="lower right")
-    fig.tight_layout()
-    save_fig(fig, "q4_importance")
+    with plt.rc_context(SMALL):
+        fig, axes = plt.subplots(1, 2, figsize=(FIG_W, 3.6))
+        for ax, (name, df) in zip(axes, res.items()):
+            top = df.sort_values("perm_mean", ascending=False).head(15).iloc[::-1]
+            y = np.arange(len(top))
+            bi = top.builtin / df.builtin.max()
+            pm = top.perm_mean / df.perm_mean.max()
+            ax.barh(y + 0.2, bi, height=0.38, color=TEXT2, alpha=0.45, label="built-in (impurity, TRAIN)")
+            ax.barh(y - 0.2, pm, height=0.38, color=PALETTE[0], label="permutation (VALIDATION)")
+            ax.set_yticks(y, top.index)
+            ax.set_xlabel("importance, scaled to the largest value")
+            ax.set_title(DISPLAY.get(name, name), loc="left")
+            ax.grid(axis="y", visible=False)
+        axes[1].legend(loc="lower right")
+        fig.tight_layout()
+        save_fig(fig, "q4_importance")
 
 
 def hgb_stability(ytr, yva, Atr, Ava, p):

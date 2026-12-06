@@ -28,7 +28,7 @@ from sklearn.pipeline import Pipeline  # noqa: E402
 import preprocess as pp  # noqa: E402
 from config import CLASS_ORDER, ROOT, SEED, UNSW_TARGET  # noqa: E402
 from data import load_unsw_splits  # noqa: E402
-from report_utils import PALETTE, TEXT, TEXT2, plt, save_fig, save_summary, save_table  # noqa: E402
+from report_utils import DISPLAY, FIG_W, PALETTE, SMALL, TEXT, TEXT2, plt, save_fig, save_summary, save_table  # noqa: E402
 
 warnings.filterwarnings("ignore", message="Bins whose width are too small")
 T = UNSW_TARGET
@@ -108,40 +108,46 @@ def tune(d):
 
 
 def plot_tuning(tab):
-    fig, axes = plt.subplots(1, 4, figsize=(12.5, 3.1), sharey=True)
-    lr = tab[tab.model == "LR"]
-    for i, cw in enumerate(["None", "balanced"]):
-        s = lr[lr.class_weight == cw]
-        axes[0].plot(s.C.astype(float), s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[i], label=f"class_weight={cw}")
-    axes[0].set_xscale("log")
-    axes[0].set_xlabel("C (inverse regularisation)")
-    axes[0].set_title("Logistic regression", loc="left", fontsize=10)
-    g = tab[tab.model == "GaussianNB"]
-    for i, (lg, lab) in enumerate([("True", "log1p + standardised"), ("False", "standardised only")]):
-        s = g[g["log"] == lg]
-        axes[1].plot(s.var_smoothing.astype(float), s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[i], label=lab)
-    axes[1].set_xscale("log")
-    axes[1].set_xlabel("var_smoothing")
-    axes[1].set_title("Gaussian NB", loc="left", fontsize=10)
-    c = tab[tab.model == "CategoricalNB"]
-    for i, nb in enumerate(["20", "80", "160", "320"]):
-        s = c[c.n_bins == nb]
-        axes[2].plot(s.alpha.astype(float), s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[i], label=f"{nb} bins")
-    axes[2].set_xscale("log")
-    axes[2].set_xlabel("alpha (Laplace smoothing)")
-    axes[2].set_title("Categorical NB", loc="left", fontsize=10)
-    k = tab[tab.model == "kNN"]
-    for i, w in enumerate(["uniform", "distance"]):
-        s = k[k.weights == w]
-        axes[3].plot(s.n_neighbors.astype(int), s.val_macro_f1, marker="o", ms=5, lw=2, color=PALETTE[i], label=w)
-    axes[3].set_xscale("log")
-    axes[3].set_xticks([1, 3, 5, 11, 21, 41], ["1", "3", "5", "11", "21", "41"])
-    axes[3].set_xlabel("k (neighbours)")
-    axes[3].set_title("k-NN", loc="left", fontsize=10)
-    axes[0].set_ylabel("VALIDATION Macro-F1")
-    for ax in axes:
-        ax.legend(fontsize=7.5, loc="upper left" if ax is axes[1] else "lower center")
-    save_fig(fig, "q2_tuning")
+    """2 x 2 panels at text width; printed text 7-8 pt."""
+    with plt.rc_context(SMALL):
+        fig, axes = plt.subplots(2, 2, figsize=(FIG_W, 4.3), sharey=True)
+        axes = axes.ravel()
+        line = dict(marker="o", ms=3, lw=1.2)
+        lr = tab[tab.model == "LR"]
+        for i, cw in enumerate(["None", "balanced"]):
+            s = lr[lr.class_weight == cw]
+            axes[0].plot(s.C.astype(float), s.val_macro_f1, color=PALETTE[i], label=f"class_weight={cw}", **line)
+        axes[0].set_xscale("log")
+        axes[0].set_xlabel("C (inverse regularisation)")
+        axes[0].set_title("Logistic regression", loc="left")
+        g = tab[tab.model == "GaussianNB"]
+        for i, (lg, lab) in enumerate([("True", "log1p + standardised"), ("False", "standardised only")]):
+            s = g[g["log"] == lg]
+            axes[1].plot(s.var_smoothing.astype(float), s.val_macro_f1, color=PALETTE[i], label=lab, **line)
+        axes[1].set_xscale("log")
+        axes[1].set_xlabel("var_smoothing")
+        axes[1].set_title("Gaussian NB", loc="left")
+        c = tab[tab.model == "CategoricalNB"]
+        for i, nb in enumerate(["20", "80", "160", "320"]):
+            s = c[c.n_bins == nb]
+            axes[2].plot(s.alpha.astype(float), s.val_macro_f1, color=PALETTE[i], label=f"{nb} bins", **line)
+        axes[2].set_xscale("log")
+        axes[2].set_xlabel("alpha (Laplace smoothing)")
+        axes[2].set_title("Categorical NB", loc="left")
+        k = tab[tab.model == "kNN"]
+        for i, w in enumerate(["uniform", "distance"]):
+            s = k[k.weights == w]
+            axes[3].plot(s.n_neighbors.astype(int), s.val_macro_f1, color=PALETTE[i], label=w, **line)
+        axes[3].set_xscale("log")
+        axes[3].set_xticks([1, 3, 5, 11, 21, 41], ["1", "3", "5", "11", "21", "41"])
+        axes[3].set_xlabel("k (neighbours)")
+        axes[3].set_title("k-NN", loc="left")
+        for ax in (axes[0], axes[2]):
+            ax.set_ylabel("VALIDATION Macro-F1")
+        for ax in axes:
+            ax.legend(loc="upper left" if ax is axes[1] else "lower center")
+        fig.tight_layout()
+        save_fig(fig, "q2_tuning")
 
 
 # ------------------------------------------------------------------ (c) metrics of the tuned candidates
@@ -185,26 +191,30 @@ def evaluate(d, best, nb_family):
 
 
 def plot_confusions(yva, preds, names):
-    fig, axes = plt.subplots(3, 2, figsize=(11, 15))
-    axes.ravel()[-1].axis("off")
-    for ax, name in zip(axes.ravel(), names):
-        cm = confusion_matrix(yva, preds[name], labels=CLASS_ORDER)
-        rn = cm / cm.sum(axis=1, keepdims=True)
-        ax.imshow(rn, cmap=BLUES, vmin=0, vmax=1)
-        for i in range(10):
-            for j in range(10):
-                if cm[i, j]:
-                    ax.text(j, i, f"{cm[i, j]}", ha="center", va="center", fontsize=6.5,
-                            color="white" if rn[i, j] > 0.55 else TEXT)
-        ax.set_xticks(range(10), CLASS_ORDER, rotation=60, ha="right", fontsize=7.5)
-        ax.set_yticks(range(10), CLASS_ORDER, fontsize=7.5)
-        ax.set_xlabel("Predicted")
-        ax.set_ylabel("True")
-        ax.grid(False)
-        ax.set_title(name, loc="left", fontsize=10)
-    fig.suptitle("VALIDATION confusion matrices (counts; colour = share of the true class)", x=0.02, ha="left", fontsize=11)
-    fig.tight_layout()
-    save_fig(fig, "q2_confusion")
+    """One panel per model (2 x 2 at text width); the Dummy model is described in the caption instead."""
+    names = [n for n in names if n != "Dummy"]
+    with plt.rc_context(SMALL):
+        fig, axes = plt.subplots(2, 2, figsize=(FIG_W, 6.4))
+        for idx, (ax, name) in enumerate(zip(axes.ravel(), names)):
+            cm = confusion_matrix(yva, preds[name], labels=CLASS_ORDER)
+            rn = cm / cm.sum(axis=1, keepdims=True)
+            ax.imshow(rn, cmap=BLUES, vmin=0, vmax=1)
+            for i in range(10):
+                for j in range(10):
+                    if cm[i, j]:
+                        ax.text(j, i, f"{cm[i, j]}", ha="center", va="center", fontsize=5.5,
+                                color="white" if rn[i, j] > 0.55 else TEXT)
+            row, col = divmod(idx, 2)
+            ax.set_xticks(range(10), CLASS_ORDER if row == 1 else [""] * 10, rotation=60, ha="right")
+            ax.set_yticks(range(10), CLASS_ORDER if col == 0 else [""] * 10)
+            if row == 1:
+                ax.set_xlabel("Predicted")
+            if col == 0:
+                ax.set_ylabel("True")
+            ax.grid(False)
+            ax.set_title(DISPLAY.get(name, name), loc="left")
+        fig.tight_layout()
+        save_fig(fig, "q2_confusion")
 
 
 def thresholds(yva, probas, names):

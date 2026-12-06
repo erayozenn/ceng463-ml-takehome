@@ -44,6 +44,7 @@ python src/q4.py main               # Q4 trees, forest, comparison, importance (
 python src/q5.py                    # Q5 (a)-(d) + results/frozen_config.json (~20 min); commit the frozen file, then:
 python src/q5.py test               # Q5 (e) single TEST evaluation (UNSW-NB15 and the Q3 NVD 2025 split); refuses to run unless frozen_config.json is committed (see below)
 python src/q4_dt_importance.py      # importance of the selected decision tree on VALIDATION (~1 min, needs the q5 model cache) -> results/tables/q4_dt_importance*
+python src/replot_figures.py        # redraw six figures at print size from saved outputs (~1 min; refits TRAIN models only)
 python src/q3.py checks             # print the numbers quoted in the report from the saved outputs (also q4.py, q5.py)
 python -m jupyter nbconvert --to notebook --execute --inplace notebooks/q1.ipynb notebooks/q2.ipynb notebooks/q3.ipynb notebooks/q4.ipynb notebooks/q5.ipynb   # display outputs
 ```
