@@ -545,10 +545,35 @@ def freeze():
     print(f"wrote {FROZEN} sha256={sha256(FROZEN)}\nCommit it now; then run `python src/q5.py test`.")
 
 
+FROZEN_HASH = ROOT / "results" / "frozen_config.sha256"   # hash of the committed freeze file, for copies without .git
+
+
+def _frozen_text_sha256():
+    """SHA-256 of the freeze file with line endings normalised (a checkout may convert LF to CRLF)."""
+    return hashlib.sha256(FROZEN.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def _frozen_committed():
-    st = subprocess.run(["git", "status", "--porcelain", "--", str(FROZEN)], capture_output=True, text=True, cwd=ROOT)
-    lg = subprocess.run(["git", "log", "-1", "--format=%H", "--", str(FROZEN)], capture_output=True, text=True, cwd=ROOT)
-    return FROZEN.exists() and st.stdout.strip() == "" and lg.stdout.strip() != "", lg.stdout.strip()
+    """Primary check: the freeze file is tracked by git and unchanged. Fallback for an unpacked archive without
+    git: the file must match the hash recorded in results/frozen_config.sha256."""
+    if not FROZEN.exists():
+        return False, ""
+    try:
+        inside = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True,
+                                cwd=ROOT).stdout.strip() == "true"
+    except OSError:                       # git not installed
+        inside = False
+    if inside:
+        st = subprocess.run(["git", "status", "--porcelain", "--", str(FROZEN)], capture_output=True, text=True, cwd=ROOT)
+        lg = subprocess.run(["git", "log", "-1", "--format=%H", "--", str(FROZEN)], capture_output=True, text=True, cwd=ROOT)
+        return st.stdout.strip() == "" and lg.stdout.strip() != "", lg.stdout.strip()
+    if not FROZEN_HASH.exists():
+        return False, ""
+    recorded = FROZEN_HASH.read_text(encoding="utf-8").split()[0]
+    ok = recorded == _frozen_text_sha256()
+    if ok:
+        print("warning: no git repository; freeze file verified against results/frozen_config.sha256 instead")
+    return ok, "no-git (sha256 verified)"
 
 
 def test():

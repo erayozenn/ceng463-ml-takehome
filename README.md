@@ -31,20 +31,30 @@ python scripts/get_data.py   # downloads into data/raw/, verifies SHA-256 agains
 UNSW-NB15 files are pinned to Hugging Face revisions and must match exactly. NVD feeds are regenerated daily by NIST,
 so a checksum mismatch there is only a warning (the snapshot used for the report is dated in `data/checksums.txt`).
 
-## Reproduce (so far)
+## Reproduce
 ```bash
 python scripts/get_data.py          # data
 python src/audit_unsw.py            # UNSW-NB15 pre-audit -> results/audit/
-python src/audit_nvd.py             # NVD pre-audit -> results/audit/, data/nvd_flat.csv
+python src/audit_nvd.py             # NVD pre-audit -> results/audit/, data/nvd_flat.csv (.parquet if pyarrow is installed)
 python src/q1.py                    # Q1 (~17 min) -> results/tables/q1*, results/figures/q1*, results/splits/
 python src/q2.py                    # Q2 (~6 min) -> results/tables/q2*, results/figures/q2*, results/q2_best.json
-python src/q4.py boost              # Q4 boosting curves (~21 min, 9 parallel processes) -> results/q4_boost.json
-python src/q4.py main               # Q4 trees, forest, comparison, importance (~30 min) -> results/q4_best.json
 python src/q3.py                    # Q3 CVSS regression (~25 min) -> results/tables/q3*, results/figures/q3*, results/q3_best.json
+python src/q4.py boost              # Q4 boosting curves (~21 min, 9 parallel processes) -> results/q4_boost.json
+python src/q4.py main               # Q4 trees, forest, comparison, importance (~26 min) -> results/q4_best.json
 python src/q5.py                    # Q5 (a)-(d) + results/frozen_config.json (~20 min); commit the frozen file, then:
-python src/q5.py test               # Q5 (e) single TEST evaluation (UNSW-NB15 and the Q3 NVD 2025 split); refuses to run unless frozen_config.json is committed
+python src/q5.py test               # Q5 (e) single TEST evaluation (UNSW-NB15 and the Q3 NVD 2025 split); refuses to run unless frozen_config.json is committed (see below)
+python src/q4_dt_importance.py      # importance of the selected decision tree on VALIDATION (~1 min, needs the q5 model cache) -> results/tables/q4_dt_importance*
+python src/q3.py checks             # print the numbers quoted in the report from the saved outputs (also q4.py, q5.py)
 python -m jupyter nbconvert --to notebook --execute --inplace notebooks/q1.ipynb notebooks/q2.ipynb notebooks/q3.ipynb notebooks/q4.ipynb notebooks/q5.ipynb   # display outputs
 ```
+Notes:
+- NVD snapshot: the submission archive includes `data/nvd_q3.csv`, the flattened rows of the 2026-11-26 NVD snapshot
+  that `src/nvd_data.py` uses as a cache, so Q3 and Q5 reproduce exactly without the raw feeds (a fresh NVD download
+  differs, because NIST regenerates the feeds daily).
+- Test lock: in a git clone, `q5.py test` requires `results/frozen_config.json` to be committed and unchanged; in a copy
+  without `.git` (e.g. the unpacked archive) it checks the file against `results/frozen_config.sha256` instead.
+- Raw data (`data/raw/`) and fitted models (`data/q5_models.joblib`) are not included; they are downloaded or rebuilt.
+
 The fixed TRAIN / VALIDATION / TEST partition is built by `src/data.py` (seed 463); the row ids of each split are
 saved in `results/splits/` so the partition can be checked independently.
 
