@@ -16,7 +16,9 @@ pip install -r requirements.txt
 
 ## Data
 Raw data is not committed. Sources:
-- UNSW-NB15 partitioned CSVs — Hugging Face mirror `Mireu-Lab/UNSW-NB15` (`Archives/UNSW-NB15.zip`);
+- UNSW-NB15 partitioned CSVs — Hugging Face mirror `Mireu-Lab/UNSW-NB15` (`Archives/UNSW-NB15.zip`); the feature
+  description file `NUSW-NB15_features.csv` from the mirror `Mouwiya/UNSW-NB15` (both pinned to fixed revisions in
+  `scripts/get_data.py`);
   original: Moustafa & Slay, UNSW Canberra. Note: inside this archive the file *names* are swapped
   (`UNSW_NB15_testing-set.csv` has the 175,341 training rows); scripts assign files by row count.
 - NVD CVE JSON 2.0 yearly feeds: `https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-<year>.json.gz`, 2021–2025
