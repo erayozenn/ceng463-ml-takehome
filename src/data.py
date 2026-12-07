@@ -1,7 +1,7 @@
 """UNSW-NB15 loading, cleaning and the fixed TRAIN / VALIDATION / TEST partition.
 
 Every question uses `load_unsw_splits()`, so all experiments share exactly the same rows.
-Order of operations (decided in docs/plan.md, verified 2026-11-28):
+Order of operations:
   1. assign files by row count (names are swapped in the distributed archive)
   2. exact dedup on features + label
   3. group id = hash of the feature vector (identical vectors never straddle a split)

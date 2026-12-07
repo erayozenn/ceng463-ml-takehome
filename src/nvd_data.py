@@ -30,7 +30,7 @@ NVD_SIZES = {"train": 24_000, "val": 6_000, "test": 6_000}
 NVD_TARGET = "score"
 CACHE = ROOT / "data" / "nvd_q3.csv"
 
-# Text-derived numeric features, fixed BEFORE any modelling (docs/plan.md, Pipeline B).
+# Text-derived numeric features, fixed BEFORE any modelling.
 # Counts go through log1p in the pipeline; keyword flags are 0/1.
 KEYWORDS = {
     "kw_remote": r"\bremote(?:ly)?\b",

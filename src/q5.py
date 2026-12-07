@@ -57,7 +57,7 @@ CACHE = ROOT / "data" / ("q5_models_smoke.joblib" if SMOKE else "q5_models.jobli
 SUMMARY = RES / "q5_summary.json"
 FROZEN = ROOT / "results" / "frozen_config.json"
 
-# ---- decisions (docs/plan.md v3 + choices made on 2026-12-04) ----
+# ---- decisions (fixed before the freeze) ----
 CANDIDATES = ["LR", "kNN", "DecisionTree", "RandomForest", "GradientBoosting"]   # >= 1 linear, >= 1 ensemble
 FAMILY = {"LR": "linear", "kNN": "instance-based", "DecisionTree": "single tree",
           "RandomForest": "ensemble (bagging)", "GradientBoosting": "ensemble (boosting)"}

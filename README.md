@@ -7,9 +7,6 @@ Two machine-learning problems from cybersecurity:
 - **Regression (Q3):** vulnerability severity — predict the CVSS v3.1 base score of a CVE from information available at
   publication (NVD CVE feeds 2021–2025).
 
-Plan and decisions: [`docs/plan.md`](docs/plan.md) · Pipeline with diagrams: [`docs/pipeline.md`](docs/pipeline.md) ·
-LLM usage summary: [`docs/llm_log.md`](docs/llm_log.md)
-
 ## Environment
 Python 3.14.10, Windows 11, Intel i5-12450H, 15.7 GB RAM, no GPU.
 
@@ -61,12 +58,10 @@ saved in `results/splits/` so the partition can be checked independently.
 
 ## Layout
 ```
-docs/      plan, pipeline, LLM usage summary
 src/       shared code (config, data, preprocess, report_utils), audit and question scripts
 scripts/   data download
 notebooks/ one thin notebook per question (displays saved outputs)
 results/   tables, figures, audit outputs, frozen config
-report/    LaTeX report
 ```
 
 Seed for all experiments: 463.

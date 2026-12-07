@@ -617,7 +617,7 @@ def checks():
 
 
 def text_checks(s):
-    """Numbers that appear only in the report text (report/sections/*), recomputed from outputs and splits."""
+    """Numbers that appear only in the report text, recomputed from outputs and splits."""
     T = ru.TABLES
     near = lambda a, b, tol=0.0051: abs(float(a) - b) <= tol  # noqa: E731
     # validation-optimal alpha on the path vs the CV choice
