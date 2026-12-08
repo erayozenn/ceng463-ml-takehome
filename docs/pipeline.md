@@ -128,4 +128,4 @@ flowchart TD
 
 ## Outputs
 `results/tables/*.csv|.tex`, `results/figures/*.pdf`, `results/frozen_config.json`, `results/audit/*`,
-LaTeX report in `report/` (9 required sections), `docs/llm_log.md` for the LLM Usage Disclosure.
+LaTeX report in `report/` (9 required sections); LLM use is described in its LLM Usage Disclosure section.

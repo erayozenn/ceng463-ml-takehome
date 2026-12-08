@@ -95,7 +95,6 @@ Facts: inter-rater |diff| mean 1.07 (label-noise floor); 83 distinct target valu
 - Public GitHub repo (tested logged out); link in the report.
 - Saved tables (CSV + LaTeX) and figures; split-size table per dataset and class.
 - References: Moustafa & Slay (UNSW-NB15), NVD/NIST, scikit-learn, pandas, cited papers.
-- docs/llm_log.md: dated log of LLM prompts/tools from 2026-11-26 for the LLM Usage Disclosure.
 - Report sections mapped: §1 RQs + datasets, §2 Q1 audit/leakage, §3 methods Q1–Q5, §4 grids/seeds/environment, §5 results, §6 error analysis/robustness/uncertainty/limitations, §7 selection + test, §8 LLM disclosure, §9 references + appendix.
 - Interpretation paragraphs are written by the student (exam LLM rule).
 
